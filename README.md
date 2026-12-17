@@ -17,8 +17,8 @@ This project measures that gap and helps people see it.
 
 Work in progress. Started December 2026, launch target January 4, 2027.
 
-- [ ] Hand-test sites with OpenSSL
-- [ ] Python scanner: check whether a server supports PQ key exchange (X25519MLKEM768)
+- [x] Hand-test sites with OpenSSL
+- [x] Python scanner: check whether a server supports PQ key exchange (X25519MLKEM768)
 - [ ] Homepage scan of 200 popular sites
 - [ ] Login-page crawler and weakest-link analysis
 - [ ] Full study with charts
