@@ -10,7 +10,7 @@ This project measures that gap and helps people see it.
 
 ## What it includes
 
-1. **The study:** a scanner and crawler that check the login pages of 200 popular websites and report which ones send your password over connections that aren't yet quantum-safe.
+1. **The study:** a scanner that checks 10,000 popular homepages for context, and a crawler that checks the login pages of about 180 sites people trust with passwords (banks, health care, universities, government, shopping, email and more) to find which ones send your password over connections that aren't yet quantum-safe.
 2. **The Firefox extension:** grades any page you visit from A to F based on the weakest link in where your password or payment data goes.
 
 ## Status
@@ -19,7 +19,9 @@ Work in progress. Started December 2026, launch target January 4, 2027.
 
 - [x] Hand-test sites with OpenSSL
 - [x] Python scanner: check whether a server supports PQ key exchange (X25519MLKEM768)
-- [ ] Homepage scan of 200 popular sites
+- [x] Homepage scan of the top 200 sites (81% post-quantum)
+- [ ] Homepage scan of the top 10,000 sites
+- [ ] Category scan of about 180 sites people log in to
 - [ ] Login-page crawler and weakest-link analysis
 - [ ] Full study with charts
 - [ ] Firefox extension

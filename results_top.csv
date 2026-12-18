@@ -1,0 +1,201 @@
+rank,domain,landing_host,status,tls_version,detail
+1,google.com,www.google.com,PQ,TLSv1.3,accepted X25519MLKEM768
+2,cloudflare.com,www.cloudflare.com,PQ,TLSv1.3,accepted X25519MLKEM768
+3,ezviz7.com,,no website,,could not load homepage
+4,amazonaws.com,aws.amazon.com,PQ,TLSv1.3,accepted X25519MLKEM768
+5,facebook.com,www.facebook.com,PQ,TLSv1.3,accepted X25519MLKEM768
+6,fbcdn.net,www.facebook.com,PQ,TLSv1.3,accepted X25519MLKEM768
+7,googleapis.com,googleapis.com,PQ,TLSv1.3,accepted X25519MLKEM768
+8,youtube.com,www.youtube.com,PQ,TLSv1.3,accepted X25519MLKEM768
+9,gstatic.com,www.gstatic.com,PQ,TLSv1.3,accepted X25519MLKEM768
+10,apple.com,www.apple.com,PQ,TLSv1.3,accepted X25519MLKEM768
+11,microsoft.com,www.microsoft.com,PQ,TLSv1.3,accepted X25519MLKEM768
+12,hicloudcam.com,,no website,,could not load homepage
+13,akamai.net,,no website,,could not load homepage
+14,instagram.com,www.instagram.com,PQ,TLSv1.3,accepted X25519MLKEM768
+15,centinel-analytica.com,www.centinelanalytica.com,PQ,TLSv1.3,accepted X25519MLKEM768
+16,akamaiedge.net,,no website,,could not load homepage
+17,linkedin.com,linkedin.com,PQ,TLSv1.3,accepted X25519MLKEM768
+18,azure.com,,no website,,could not load homepage
+19,gwfb.net,,no website,,could not load homepage
+20,twitter.com,x.com,PQ,TLSv1.3,accepted X25519MLKEM768
+21,appsflyersdk.com,appsflyersdk.com,PQ,TLSv1.3,accepted X25519MLKEM768
+22,triplinkintl.com,www.triplinkintl.com,PQ,TLSv1.3,accepted X25519MLKEM768
+23,akadns.net,,no website,,could not load homepage
+24,googletagmanager.com,googletagmanager.com,PQ,TLSv1.3,accepted X25519MLKEM768
+25,googlevideo.com,,no website,,could not load homepage
+26,cloudfront.net,,no website,,could not load homepage
+27,mail.ru,account.mail.ru,not PQ,,refused the PQ-only offer
+28,amazon.com,www.amazon.com,PQ,TLSv1.3,accepted X25519MLKEM768
+29,domaincontrol.com,,no website,,could not load homepage
+30,github.com,github.com,not PQ,,refused the PQ-only offer
+31,aaplimg.com,,no website,,could not load homepage
+32,sharepoint.com,www.microsoft.com,PQ,TLSv1.3,accepted X25519MLKEM768
+33,trafficmanager.net,,no website,,could not load homepage
+34,wikipedia.org,www.wikipedia.org,PQ,TLSv1.3,accepted X25519MLKEM768
+35,dzen.ru,sso.passport.yandex.ru,not PQ,,refused the PQ-only offer
+36,office.com,m365.cloud.microsoft,error,,write:errno=104
+37,h264.io,,no website,,could not load homepage
+38,cloud.microsoft,m365.cloud.microsoft,error,,write:errno=104
+39,netflix.com,www.netflix.com,not PQ,,refused the PQ-only offer
+40,gtld-servers.net,,no website,,could not load homepage
+41,live.com,outlook.live.com,error,,write:errno=104
+42,fastly.net,www.fastly.com,PQ,TLSv1.3,accepted X25519MLKEM768
+43,apple-dns.net,,no website,,could not load homepage
+44,office.net,,no website,,could not load homepage
+45,whatsapp.net,www.whatsapp.com,PQ,TLSv1.3,accepted X25519MLKEM768
+46,x.com,x.com,PQ,TLSv1.3,accepted X25519MLKEM768
+47,pv-cdn.net,,no website,,could not load homepage
+48,bing.com,www.bing.com,PQ,TLSv1.3,accepted X25519MLKEM768
+49,youtu.be,www.youtube.com,PQ,TLSv1.3,accepted X25519MLKEM768
+50,doubleclick.net,marketingplatform.google.com,PQ,TLSv1.3,accepted X25519MLKEM768
+51,windows.net,,no website,,could not load homepage
+52,googleusercontent.com,googleusercontent.com,PQ,TLSv1.3,accepted X25519MLKEM768
+53,googlesyndication.com,www.google.com,PQ,TLSv1.3,accepted X25519MLKEM768
+54,pinterest.com,www.pinterest.com,PQ,TLSv1.3,accepted X25519MLKEM768
+55,cloudflare.net,cloudflare.net,PQ,TLSv1.3,accepted X25519MLKEM768
+56,wa.me,api.whatsapp.com,PQ,TLSv1.3,accepted X25519MLKEM768
+57,zoom.us,www.zoom.com,PQ,TLSv1.3,accepted X25519MLKEM768
+58,goo.gl,goo.gl,PQ,TLSv1.3,accepted X25519MLKEM768
+59,myfritz.net,www.myfritz.net,not PQ,,refused the PQ-only offer
+60,whatsapp.com,www.whatsapp.com,PQ,TLSv1.3,accepted X25519MLKEM768
+61,icloud.com,www.icloud.com,PQ,TLSv1.3,accepted X25519MLKEM768
+62,tiktok.com,www.tiktok.com,PQ,TLSv1.3,accepted X25519MLKEM768
+63,wordpress.org,wordpress.org,PQ,TLSv1.3,accepted X25519MLKEM768
+64,adobe.com,www.adobe.com,PQ,TLSv1.3,accepted X25519MLKEM768
+65,gvt1.com,,no website,,could not load homepage
+66,dotaplabs.net,,no website,,could not load homepage
+67,yahoo.com,www.yahoo.com,PQ,TLSv1.3,accepted X25519MLKEM768
+68,googledomains.com,domains.google,PQ,TLSv1.3,accepted X25519MLKEM768
+69,gandi.net,www.gandi.net,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+70,lsrelayaccess.com,,no website,,could not load homepage
+71,a2z.com,,no website,,could not load homepage
+72,windowsupdate.com,,no website,,could not load homepage
+73,tiktokcdn.com,,no website,,could not load homepage
+74,edgekey.net,,no website,,could not load homepage
+75,microsoftonline.com,,no website,,could not load homepage
+76,astrumu.io,ww38.astrumu.io,PQ,TLSv1.3,accepted X25519MLKEM768
+77,supertms.com,,no website,,could not load homepage
+78,spotify.com,open.spotify.com,PQ,TLSv1.3,accepted X25519MLKEM768
+79,opera.com,www.opera.com,error,,Connecting to 3.129.99.61
+80,amazonvideo.com,www.primevideo.com,PQ,TLSv1.3,accepted X25519MLKEM768
+81,skype.com,teams.live.com,error,,write:errno=104
+82,b-cdn.net,bunny.net,PQ,TLSv1.3,accepted X25519MLKEM768
+83,virginm.net,,no website,,could not load homepage
+84,aws.dev,,no website,,could not load homepage
+85,vimeo.com,vimeo.com,PQ,TLSv1.3,accepted X25519MLKEM768
+86,roblox.com,www.roblox.com,PQ,TLSv1.3,accepted X25519MLKEM768
+87,digicert.com,www.digicert.com,PQ,TLSv1.3,accepted X25519MLKEM768
+88,baidu.com,www.baidu.com,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+89,cdninstagram.com,,no website,,could not load homepage
+90,cdn77.org,,no website,,could not load homepage
+91,qq.com,www.qq.com,not PQ,,refused the PQ-only offer
+92,tiktokv.com,tiktokv.com,PQ,TLSv1.3,accepted X25519MLKEM768
+93,ntp.org,www.ntp.org,not PQ,,refused the PQ-only offer
+94,3gppnetwork.org,,no website,,could not load homepage
+95,nginx.org,nginx.org,not PQ,,refused the PQ-only offer
+96,mozilla.org,www.mozilla.org,PQ,TLSv1.3,accepted X25519MLKEM768
+97,epicgames.com,www.epicgames.com,PQ,TLSv1.3,accepted X25519MLKEM768
+98,f5.com,www.f5.com,PQ,TLSv1.3,accepted X25519MLKEM768
+99,blogspot.com,www.blogger.com,PQ,TLSv1.3,accepted X25519MLKEM768
+100,t.me,telegram.org,PQ,TLSv1.3,accepted X25519MLKEM768
+101,intuit.com,www.intuit.com,PQ,TLSv1.3,accepted X25519MLKEM768
+102,edgesuite.net,,no website,,could not load homepage
+103,nginx.com,www.f5.com,PQ,TLSv1.3,accepted X25519MLKEM768
+104,wordpress.com,wordpress.com,PQ,TLSv1.3,accepted X25519MLKEM768
+105,yandex.ru,sso.passport.yandex.ru,not PQ,,refused the PQ-only offer
+106,chatgpt.com,chatgpt.com,PQ,TLSv1.3,accepted X25519MLKEM768
+107,europa.eu,european-union.europa.eu,PQ,TLSv1.3,accepted X25519MLKEM768
+108,sentry.io,sentry.io,PQ,TLSv1.3,accepted X25519MLKEM768
+109,2mdn.net,,no website,,could not load homepage
+110,workers.dev,www.cloudflare.com,PQ,TLSv1.3,accepted X25519MLKEM768
+111,msn.com,www.msn.com,PQ,TLSv1.3,accepted X25519MLKEM768
+112,azurefd.net,,no website,,could not load homepage
+113,ui.com,ui.com,PQ,TLSv1.3,accepted X25519MLKEM768
+114,reddit.com,www.reddit.com,PQ,TLSv1.3,accepted X25519MLKEM768
+115,spo-msedge.net,,no website,,could not load homepage
+116,bit.ly,bitly.com,PQ,TLSv1.3,accepted X25519MLKEM768
+117,aliyuncs.com,aliyuncs.com,not PQ,,refused the PQ-only offer
+118,gvt2.com,,no website,,could not load homepage
+119,root-servers.net,,no website,,could not load homepage
+120,amazon.dev,,no website,,could not load homepage
+121,webex.com,www.webex.com,PQ,TLSv1.3,accepted X25519MLKEM768
+122,fastly-edge.com,,no website,,could not load homepage
+123,openai.com,openai.com,PQ,TLSv1.3,accepted X25519MLKEM768
+124,samsung.com,www.samsung.com,PQ,TLSv1.3,accepted X25519MLKEM768
+125,t-online.de,www.t-online.de,PQ,TLSv1.3,accepted X25519MLKEM768
+126,github.io,pages.github.com,PQ,TLSv1.3,accepted X25519MLKEM768
+127,yandex.net,ya.ru,not PQ,,refused the PQ-only offer
+128,mybluehost.me,,no website,,could not load homepage
+129,nih.gov,www.nih.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+130,akam.net,,no website,,could not load homepage
+131,archive.ph,archive.ph,not PQ,,refused the PQ-only offer
+132,lencr.org,letsencrypt.org,PQ,TLSv1.3,accepted X25519MLKEM768
+133,adobe.io,developer.adobe.com,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+134,android.com,www.android.com,PQ,TLSv1.3,accepted X25519MLKEM768
+135,dropbox.com,www.dropbox.com,PQ,TLSv1.3,accepted X25519MLKEM768
+136,tbcache.com,,no website,,could not load homepage
+137,nflxso.net,,no website,,could not load homepage
+138,duckdns.org,www.duckdns.org,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+139,tm-azurefd.net,,no website,,could not load homepage
+140,apache.org,apache.org,PQ,TLSv1.3,accepted X25519MLKEM768
+141,ytimg.com,,no website,,could not load homepage
+142,archive.is,,no website,,could not load homepage
+143,outlook.com,outlook.com,error,,write:errno=104
+144,registrar-servers.com,registrar-servers.com,PQ,TLSv1.3,accepted X25519MLKEM768
+145,shopify.com,www.shopify.com,PQ,TLSv1.3,accepted X25519MLKEM768
+146,cloudflare-dns.com,one.one.one.one,PQ,TLSv1.3,accepted X25519MLKEM768
+147,office365.com,office365.com,PQ,TLSv1.3,accepted X25519MLKEM768
+148,archive.org,archive.org,PQ,TLSv1.3,accepted X25519MLKEM768
+149,static.microsoft,,no website,,could not load homepage
+150,dns-parking.com,,no website,,could not load homepage
+151,azurewebsites.net,,no website,,could not load homepage
+152,akamaized.net,,no website,,could not load homepage
+153,windows.com,www.microsoft.com,PQ,TLSv1.3,accepted X25519MLKEM768
+154,manulife-sinochem.com,,no website,,could not load homepage
+155,nic.ru,nic.ru,not PQ,,refused the PQ-only offer
+156,pushy.io,pushy.me,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+157,trbcdn.net,,no website,,could not load homepage
+158,forms.gle,forms.gle,PQ,TLSv1.3,accepted X25519MLKEM768
+159,cnn.com,www.cnn.com,PQ,TLSv1.3,accepted X25519MLKEM768
+160,jomodns.com,,no website,,could not load homepage
+161,tumblr.com,www.tumblr.com,PQ,TLSv1.3,accepted X25519MLKEM768
+162,skyhigh.cloud,www.skyhighsecurity.com,PQ,TLSv1.3,accepted X25519MLKEM768
+163,okcdn.ru,st.okcdn.ru,not PQ,,refused the PQ-only offer
+164,crashlytics.com,firebase.google.com,PQ,TLSv1.3,accepted X25519MLKEM768
+165,vk.com,m.vk.com,not PQ,,refused the PQ-only offer
+166,nytimes.com,www.nytimes.com,PQ,TLSv1.3,accepted X25519MLKEM768
+167,forter.com,www.forter.com,PQ,TLSv1.3,accepted X25519MLKEM768
+168,telekom.net,www.telekom.com,PQ,TLSv1.3,accepted X25519MLKEM768
+169,ubuntu.com,ubuntu.com,not PQ,,refused the PQ-only offer
+170,telegram.org,telegram.org,PQ,TLSv1.3,accepted X25519MLKEM768
+171,creativecommons.org,creativecommons.org,PQ,TLSv1.3,accepted X25519MLKEM768
+172,meraki.com,www.cisco.com,PQ,TLSv1.3,accepted X25519MLKEM768
+173,discord.gg,discord.com,PQ,TLSv1.3,accepted X25519MLKEM768
+174,netcraze.io,netcraze.io,not PQ,,refused the PQ-only offer
+175,hcaptcha.com,www.hcaptcha.com,PQ,TLSv1.3,accepted X25519MLKEM768
+176,ipify.org,www.ipify.org,PQ,TLSv1.3,accepted X25519MLKEM768
+177,w3.org,www.w3.org,PQ,TLSv1.3,accepted X25519MLKEM768
+178,gravatar.com,gravatar.com,PQ,TLSv1.3,accepted X25519MLKEM768
+179,amazon-adsystem.com,,no website,,could not load homepage
+180,paypal.com,www.paypal.com,PQ,TLSv1.3,accepted X25519MLKEM768
+181,snapchat.com,www.snapchat.com,PQ,TLSv1.3,accepted X25519MLKEM768
+182,samsungcloud.com,www.samsungcloud.com,PQ,TLSv1.3,accepted X25519MLKEM768
+183,discord.com,discord.com,PQ,TLSv1.3,accepted X25519MLKEM768
+184,pages.dev,www.cloudflare.com,PQ,TLSv1.3,accepted X25519MLKEM768
+185,doi.org,www.doi.org,PQ,TLSv1.3,accepted X25519MLKEM768
+186,reg.ru,reg.ru,not PQ,,refused the PQ-only offer
+187,firefox-portal-detection.com,firefox-portal-detection.com,PQ,TLSv1.3,accepted X25519MLKEM768
+188,flickr.com,flickr.com,PQ,TLSv1.3,accepted X25519MLKEM768
+189,pki.goog,pki.goog,PQ,TLSv1.3,accepted X25519MLKEM768
+190,example.com,example.com,PQ,TLSv1.3,accepted X25519MLKEM768
+191,mts.ru,moskva.mts.ru,not PQ,,refused the PQ-only offer
+192,macromedia.com,,no website,,could not load homepage
+193,quickconnect.to,quickconnect.to,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+194,youtube-nocookie.com,,no website,,could not load homepage
+195,dnsowl.com,,no website,,could not load homepage
+196,playstation.net,,no website,,could not load homepage
+197,ax-msedge.net,,no website,,could not load homepage
+198,ksyuncdn.com,,no website,,could not load homepage
+199,spov-msedge.net,,no website,,could not load homepage
+200,theguardian.com,www.theguardian.com,PQ,TLSv1.3,accepted X25519MLKEM768

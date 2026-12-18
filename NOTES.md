@@ -37,3 +37,104 @@ openssl s_client -connect SITE:443 -servername SITE -groups X25519MLKEM768 -brie
 ### Questions to follow up
 
 - Where does the CU Boulder login page (not the homepage) send passwords?
+
+## Day 4 (Dec 17, 2026): top 200 homepages
+
+`python3 scan_top.py` on the Tranco top 200 (downloaded Dec 17, 2026). Full data in `results_top.csv`.
+
+| Result | Count |
+| --- | --- |
+| Domains scanned | 200 |
+| No working website (CDNs, DNS, tracking domains) | 62 |
+| Errors (need a closer look) | 6 |
+| Websites that answered PQ / not PQ | 132 |
+| **Post-quantum** | **107 of 132 (81%)** |
+
+### What I noticed
+
+- **Most of the biggest sites are already PQ:** Google, YouTube, Facebook, Instagram, Apple, Microsoft, Amazon, PayPal, Reddit, ChatGPT, Wikipedia, TikTok, Zoom.
+- **Some big names are not PQ yet:** **GitHub**, **Netflix**, ubuntu.com, nginx.org, ntp.org, and many Russian and Chinese sites (Yandex, VK, mail.ru, Baidu, QQ). Those regions often use different crypto standards or providers.
+- **Sites using Cloudflare, Google or Akamai's networks are almost all PQ.** The provider in front of a site seems to decide more than the site itself. *(Hypothesis to check.)*
+- **Microsoft login sites gave errors:** office.com, cloud.microsoft, live.com, outlook.com, skype.com (plus opera.com). These are exactly login sites, so they matter for the next step. Need to look at what OpenSSL printed.
+- **Big caveat:** the top 200 is mostly giant tech companies with lots of engineers. 81% here doesn't mean 81% of the web. That's why the login-page step matters: even when the homepage is PQ, the login might not be.
+
+## Day 5 (Dec 17, 2026): category scan, homepages of 179 hand-picked sites
+
+`python3 scan_sites.py --list sites_by_category.csv`. Full data in `results_categories.csv`.
+
+**Overall: 150 of 168 working websites are PQ (89%).**
+
+| Category | PQ | Not PQ | No website / error | PQ rate |
+| --- | --- | --- | --- | --- |
+| Payments | 10 | 0 | 0 | 100% |
+| Email & social | 14 | 0 | 1 | 100% |
+| Banks | 23 | 1 | 2 | 96% |
+| Shopping | 24 | 1 | 1 | 96% |
+| Work & school | 17 | 1 | 1 | 94% |
+| Health | 15 | 2 | 2 | 88% |
+| Entertainment | 11 | 2 | 0 | 85% |
+| Universities | 24 | 7 | 3 | 77% |
+| Government | 12 | 4 | 1 | 75% |
+
+### What I noticed
+
+- **Money sites lead.** Banks, payment apps and shopping are 96-100% PQ. Only Citi (banks) and Temu (shopping) are not.
+- **Universities and government lag** at about 75%.
+- **CU Boulder is the only Colorado university that is NOT PQ.** CU Denver, UCCS, CSU, Mines, DU, UNC and MSU Denver all are. Others not PQ: MIT, Carnegie Mellon, U of Washington, Yale, UC San Diego, U of Utah.
+- **Colorado.gov and Denver are not PQ, but the City of Boulder is.** Federal: VA and TreasuryDirect are not PQ. IRS, Login.gov and Student Aid are.
+- **Health:** Cigna and GoodRx are not PQ.
+- **Other big names not PQ:** Netflix, PlayStation, GitHub.
+- **To fix:** 9 "no website" results (PNC, FirstBank, Humana, BCBS, Social Security, Best Buy, Illinois, Minnesota, NYU) are real websites. They probably blocked our Python request as a bot. The scanner needs a fallback that tests the server directly. 2 errors (Outlook, Microsoft 365) need a closer look.
+- **This is homepages only.** Next: do the LOGIN pages tell the same story?
+
+### Dec 17: added sites I personally care about
+
+Added 22 sites: my UCHealth patient portal, CU Boulder Buff Portal and Canvas, more Colorado colleges, my old school (Peak to Peak Charter) and other K-12 sites (school districts, Infinite Campus, PowerSchool, College Board, Common App), class tools (Gradescope, Ed Discussion, Piazza), and utilities and phone companies (Xcel, Xfinity, Verizon, T-Mobile, AT&T, RTD). Discover and Capital One (my card) were already on the list. New total: 201 sites in 11 categories.
+
+### Dec 17: rerun with 201 sites (11 categories)
+
+**Overall: 164 of 187 working websites are PQ (88%).**
+
+| Category | PQ | Not PQ | No website / error | PQ rate |
+| --- | --- | --- | --- | --- |
+| Payments | 10 | 0 | 0 | 100% |
+| K-12 schools | 7 | 0 | 0 | 100% |
+| Utilities & phone | 6 | 0 | 0 | 100% |
+| Email & social | 14 | 0 | 1 | 100% |
+| Banks | 23 | 1 | 2 | 96% |
+| Shopping | 24 | 1 | 1 | 96% |
+| Work & school tools | 18 | 2 | 2 | 90% |
+| Health | 15 | 2 | 3 | 88% |
+| Entertainment | 11 | 2 | 0 | 85% |
+| Government | 12 | 4 | 1 | 75% |
+| Universities | 24 | 11 | 4 | 69% |
+
+**The biggest finding so far: CU Boulder's login server is not PQ.** Buff Portal and CU Canvas both redirect to `fedauth.colorado.edu`, CU's sign-in server, and it is NOT post-quantum. So every CU student's password goes over a connection that isn't quantum-safe. This is exactly the "follow the password" question, and we found it before even running the crawler.
+
+- My old school **Peak to Peak is PQ**, and so are BVSD and St. Vrain. Every K-12 site I checked was PQ.
+- Regis and Front Range Community College are not PQ. Neither is **Gradescope**, which CU uses for homework.
+- My credit cards, Discover and Capital One, are PQ.
+- To fix: the UCHealth patient portal and Colorado College showed "no website" (probably bot blocking or a different address). Piazza gave an error.
+
+## Day 5 (Dec 17, 2026): 10,000-site homepage scan
+
+`python3 scan_sites.py --top 10000` (Tranco list, Dec 17, 2026). It took about 20 minutes. Full data in `results_top10000.csv`.
+
+| Result | Count |
+| --- | --- |
+| Post-quantum | 5,901 |
+| Not PQ | 1,521 |
+| No website (CDNs, DNS and tracking domains, or bot blocking) | 2,426 |
+| Error | 152 |
+| **PQ rate among working websites** | **5,901 of 7,422 (80%)** |
+
+- That's about the same as the top 200 (81%), so PQ adoption doesn't drop much from the biggest sites down to #10,000.
+- The top 10,000 includes many adult, gambling and piracy sites, since it ranks by traffic. Most use Cloudflare, which turns PQ on automatically.
+- Next: compare by rank (top 100 vs. 1,000 vs. 10,000) and by country domain (.gov, .edu, .ru, .cn and so on).
+
+## Where to pick up next
+
+1. Move to the laptop: install Ubuntu (WSL), set up Git, and download the repo from GitHub. On the laptop, `top-1m.csv.zip` must be downloaded again with `wget https://tranco-list.eu/top-1m.csv.zip`.
+2. Set up Playwright and run `find_login.py` on `results_categories.csv` (layer 3: login pages).
+3. Fix "no website" results caused by bot blocking, and look at the Microsoft errors.
+4. Look at the 10,000-site results.

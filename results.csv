@@ -1,0 +1,7 @@
+host,status,tls_version,detail,scanned_at
+cloudflare.com,PQ,TLSv1.3,accepted X25519MLKEM768,2026-12-17T22:51:18+00:00
+google.com,PQ,TLSv1.3,accepted X25519MLKEM768,2026-12-17T22:51:18+00:00
+chase.com,PQ,TLSv1.3,accepted X25519MLKEM768,2026-12-17T22:51:19+00:00
+amazon.com,not PQ,,refused the PQ-only offer,2026-12-17T22:51:19+00:00
+www.amazon.com,PQ,TLSv1.3,accepted X25519MLKEM768,2026-12-17T22:51:19+00:00
+colorado.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible),2026-12-17T22:51:19+00:00

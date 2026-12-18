@@ -1,0 +1,202 @@
+category,name,domain
+bank,Chase,chase.com
+bank,Bank of America,bankofamerica.com
+bank,Wells Fargo,wellsfargo.com
+bank,Citi,citi.com
+bank,U.S. Bank,usbank.com
+bank,Capital One,capitalone.com
+bank,PNC,pnc.com
+bank,Truist,truist.com
+bank,TD Bank,td.com
+bank,Discover,discover.com
+bank,American Express,americanexpress.com
+bank,Ally,ally.com
+bank,SoFi,sofi.com
+bank,Chime,chime.com
+bank,Navy Federal Credit Union,navyfederal.org
+bank,USAA,usaa.com
+bank,Charles Schwab,schwab.com
+bank,Fidelity,fidelity.com
+bank,Vanguard,vanguard.com
+bank,Robinhood,robinhood.com
+bank,FirstBank (Colorado),efirstbank.com
+bank,Elevations Credit Union (Colorado),elevationscu.com
+bank,Bellco Credit Union (Colorado),bellco.org
+bank,Ent Credit Union (Colorado),ent.com
+bank,Canvas Credit Union (Colorado),canvas.org
+bank,Alpine Bank (Colorado),alpinebank.com
+payments,PayPal,paypal.com
+payments,Venmo,venmo.com
+payments,Cash App,cash.app
+payments,Coinbase,coinbase.com
+payments,Credit Karma,creditkarma.com
+payments,Experian,experian.com
+payments,Equifax,equifax.com
+payments,TransUnion,transunion.com
+payments,TurboTax,turbotax.intuit.com
+payments,Stripe,stripe.com
+health,Kaiser Permanente,kp.org
+health,UCHealth (Colorado),uchealth.org
+health,Mayo Clinic,mayoclinic.org
+health,Cleveland Clinic,clevelandclinic.org
+health,UnitedHealthcare,uhc.com
+health,Cigna,cigna.com
+health,Aetna,aetna.com
+health,Anthem,anthem.com
+health,Humana,humana.com
+health,Blue Cross Blue Shield,bcbs.com
+health,CVS,cvs.com
+health,Walgreens,walgreens.com
+health,GoodRx,goodrx.com
+health,Teladoc,teladoc.com
+health,Zocdoc,zocdoc.com
+health,Intermountain Health,intermountainhealthcare.org
+health,Centura / CommonSpirit,commonspirit.org
+health,Denver Health,denverhealth.org
+health,Children's Hospital Colorado,childrenscolorado.org
+university,CU Boulder,colorado.edu
+university,CU Denver / Anschutz,ucdenver.edu
+university,CU Colorado Springs,uccs.edu
+university,Colorado State University,colostate.edu
+university,Colorado School of Mines,mines.edu
+university,University of Denver,du.edu
+university,University of Northern Colorado,unco.edu
+university,Metropolitan State University of Denver,msudenver.edu
+university,MIT,mit.edu
+university,Stanford,stanford.edu
+university,Harvard,harvard.edu
+university,UC Berkeley,berkeley.edu
+university,Carnegie Mellon,cmu.edu
+university,University of Michigan,umich.edu
+university,Georgia Tech,gatech.edu
+university,University of Illinois,illinois.edu
+university,UT Austin,utexas.edu
+university,University of Washington,washington.edu
+university,UCLA,ucla.edu
+university,Cornell,cornell.edu
+university,Princeton,princeton.edu
+university,Yale,yale.edu
+university,Columbia,columbia.edu
+university,Purdue,purdue.edu
+university,Arizona State,asu.edu
+university,University of Wisconsin,wisc.edu
+university,University of Minnesota,umn.edu
+university,Ohio State,osu.edu
+university,Penn State,psu.edu
+university,NYU,nyu.edu
+university,USC,usc.edu
+university,UC San Diego,ucsd.edu
+university,Caltech,caltech.edu
+university,University of Utah,utah.edu
+government,IRS,irs.gov
+government,Social Security,ssa.gov
+government,Login.gov,login.gov
+government,Federal Student Aid,studentaid.gov
+government,USPS,usps.com
+government,Veterans Affairs,va.gov
+government,Medicare,medicare.gov
+government,HealthCare.gov,healthcare.gov
+government,USCIS,uscis.gov
+government,State Department,state.gov
+government,Treasury Direct,treasurydirect.gov
+government,Colorado.gov,colorado.gov
+government,City of Boulder,bouldercolorado.gov
+government,Denver,denvergov.org
+government,California,ca.gov
+government,New York State,ny.gov
+government,Texas,texas.gov
+shopping,Amazon,amazon.com
+shopping,Walmart,walmart.com
+shopping,Target,target.com
+shopping,eBay,ebay.com
+shopping,Best Buy,bestbuy.com
+shopping,Etsy,etsy.com
+shopping,Costco,costco.com
+shopping,Home Depot,homedepot.com
+shopping,Lowe's,lowes.com
+shopping,King Soopers (Colorado),kingsoopers.com
+shopping,Kroger,kroger.com
+shopping,Nike,nike.com
+shopping,Apple,apple.com
+shopping,Wayfair,wayfair.com
+shopping,Macy's,macys.com
+shopping,Chewy,chewy.com
+shopping,Instacart,instacart.com
+shopping,DoorDash,doordash.com
+shopping,Uber,uber.com
+shopping,Temu,temu.com
+shopping,Shein,shein.com
+shopping,Sephora,sephora.com
+shopping,Ulta,ulta.com
+shopping,Newegg,newegg.com
+shopping,Chipotle,chipotle.com
+shopping,Starbucks,starbucks.com
+email_social,Google / Gmail,google.com
+email_social,Outlook,outlook.live.com
+email_social,Yahoo,yahoo.com
+email_social,Proton,proton.me
+email_social,iCloud,icloud.com
+email_social,Facebook,facebook.com
+email_social,Instagram,instagram.com
+email_social,X (Twitter),x.com
+email_social,LinkedIn,linkedin.com
+email_social,Reddit,reddit.com
+email_social,Discord,discord.com
+email_social,Snapchat,snapchat.com
+email_social,TikTok,tiktok.com
+email_social,Pinterest,pinterest.com
+email_social,Tumblr,tumblr.com
+entertainment,Netflix,netflix.com
+entertainment,Spotify,spotify.com
+entertainment,Hulu,hulu.com
+entertainment,Disney+,disneyplus.com
+entertainment,Max,max.com
+entertainment,YouTube,youtube.com
+entertainment,Twitch,twitch.tv
+entertainment,Steam,steampowered.com
+entertainment,Epic Games,epicgames.com
+entertainment,Roblox,roblox.com
+entertainment,PlayStation,playstation.com
+entertainment,Xbox,xbox.com
+entertainment,Ticketmaster,ticketmaster.com
+work_school,Canvas LMS,instructure.com
+work_school,GitHub,github.com
+work_school,Zoom,zoom.us
+work_school,Slack,slack.com
+work_school,Notion,notion.so
+work_school,Dropbox,dropbox.com
+work_school,Microsoft 365,office.com
+work_school,Adobe,adobe.com
+work_school,Canva,canva.com
+work_school,Handshake,joinhandshake.com
+work_school,Indeed,indeed.com
+work_school,Quizlet,quizlet.com
+work_school,Chegg,chegg.com
+work_school,Duolingo,duolingo.com
+work_school,ChatGPT,chatgpt.com
+work_school,Claude,claude.ai
+work_school,Salesforce,salesforce.com
+work_school,Workday,workday.com
+work_school,Atlassian,atlassian.com
+health,UCHealth My Health Connection (patient portal),myhealthconnection.uchealth.org
+university,CU Boulder Buff Portal,buffportal.colorado.edu
+university,CU Boulder Canvas,canvas.colorado.edu
+university,Colorado College,coloradocollege.edu
+university,Regis University,regis.edu
+university,Front Range Community College,frontrange.edu
+k12_school,Peak to Peak Charter School,peaktopeak.org
+k12_school,Boulder Valley School District,bvsd.org
+k12_school,St. Vrain Valley Schools,svvsd.org
+k12_school,Infinite Campus,infinitecampus.com
+k12_school,PowerSchool,powerschool.com
+k12_school,College Board,collegeboard.org
+k12_school,Common App,commonapp.org
+work_school,Gradescope,gradescope.com
+work_school,Ed Discussion,edstem.org
+work_school,Piazza,piazza.com
+utilities,Xcel Energy,xcelenergy.com
+utilities,Xfinity,xfinity.com
+utilities,Verizon,verizon.com
+utilities,T-Mobile,t-mobile.com
+utilities,AT&T,att.com
+utilities,RTD Denver,rtd-denver.com

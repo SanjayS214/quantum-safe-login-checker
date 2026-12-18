@@ -1,0 +1,202 @@
+rank,category,name,domain,landing_host,status,tls_version,detail
+1,bank,Chase,chase.com,www.chase.com,PQ,TLSv1.3,accepted X25519MLKEM768
+2,bank,Bank of America,bankofamerica.com,www.bankofamerica.com,PQ,TLSv1.3,accepted X25519MLKEM768
+3,bank,Wells Fargo,wellsfargo.com,www.wellsfargo.com,PQ,TLSv1.3,accepted X25519MLKEM768
+4,bank,Citi,citi.com,www.citi.com,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+5,bank,U.S. Bank,usbank.com,www.usbank.com,PQ,TLSv1.3,accepted X25519MLKEM768
+6,bank,Capital One,capitalone.com,www.capitalone.com,PQ,TLSv1.3,accepted X25519MLKEM768
+7,bank,PNC,pnc.com,,no website,,could not load homepage
+8,bank,Truist,truist.com,www.truist.com,PQ,TLSv1.3,accepted X25519MLKEM768
+9,bank,TD Bank,td.com,www.td.com,PQ,TLSv1.3,accepted X25519MLKEM768
+10,bank,Discover,discover.com,www.discover.com,PQ,TLSv1.3,accepted X25519MLKEM768
+11,bank,American Express,americanexpress.com,www.americanexpress.com,PQ,TLSv1.3,accepted X25519MLKEM768
+12,bank,Ally,ally.com,www.ally.com,PQ,TLSv1.3,accepted X25519MLKEM768
+13,bank,SoFi,sofi.com,www.sofi.com,PQ,TLSv1.3,accepted X25519MLKEM768
+14,bank,Chime,chime.com,chime.com,PQ,TLSv1.3,accepted X25519MLKEM768
+15,bank,Navy Federal Credit Union,navyfederal.org,www.navyfederal.org,PQ,TLSv1.3,accepted X25519MLKEM768
+16,bank,USAA,usaa.com,www.usaa.com,PQ,TLSv1.3,accepted X25519MLKEM768
+17,bank,Charles Schwab,schwab.com,www.schwab.com,PQ,TLSv1.3,accepted X25519MLKEM768
+18,bank,Fidelity,fidelity.com,www.fidelity.com,PQ,TLSv1.3,accepted X25519MLKEM768
+19,bank,Vanguard,vanguard.com,investor.vanguard.com,PQ,TLSv1.3,accepted X25519MLKEM768
+20,bank,Robinhood,robinhood.com,robinhood.com,PQ,TLSv1.3,accepted X25519MLKEM768
+21,bank,FirstBank (Colorado),efirstbank.com,,no website,,could not load homepage
+22,bank,Elevations Credit Union (Colorado),elevationscu.com,www.elevationscu.com,PQ,TLSv1.3,accepted X25519MLKEM768
+23,bank,Bellco Credit Union (Colorado),bellco.org,www.bellco.org,PQ,TLSv1.3,accepted X25519MLKEM768
+24,bank,Ent Credit Union (Colorado),ent.com,www.ent.com,PQ,TLSv1.3,accepted X25519MLKEM768
+25,bank,Canvas Credit Union (Colorado),canvas.org,www.canvas.org,PQ,TLSv1.3,accepted X25519MLKEM768
+26,bank,Alpine Bank (Colorado),alpinebank.com,www.alpinebank.com,PQ,TLSv1.3,accepted X25519MLKEM768
+27,payments,PayPal,paypal.com,www.paypal.com,PQ,TLSv1.3,accepted X25519MLKEM768
+28,payments,Venmo,venmo.com,venmo.com,PQ,TLSv1.3,accepted X25519MLKEM768
+29,payments,Cash App,cash.app,cash.app,PQ,TLSv1.3,accepted X25519MLKEM768
+30,payments,Coinbase,coinbase.com,www.coinbase.com,PQ,TLSv1.3,accepted X25519MLKEM768
+31,payments,Credit Karma,creditkarma.com,creditkarma.com,PQ,TLSv1.3,accepted X25519MLKEM768
+32,payments,Experian,experian.com,www.experian.com,PQ,TLSv1.3,accepted X25519MLKEM768
+33,payments,Equifax,equifax.com,www.equifax.com,PQ,TLSv1.3,accepted X25519MLKEM768
+34,payments,TransUnion,transunion.com,transunion.com,PQ,TLSv1.3,accepted X25519MLKEM768
+35,payments,TurboTax,turbotax.intuit.com,turbotax.intuit.com,PQ,TLSv1.3,accepted X25519MLKEM768
+36,payments,Stripe,stripe.com,stripe.com,PQ,TLSv1.3,accepted X25519MLKEM768
+37,health,Kaiser Permanente,kp.org,healthy.kaiserpermanente.org,PQ,TLSv1.3,accepted X25519MLKEM768
+38,health,UCHealth (Colorado),uchealth.org,www.uchealth.org,PQ,TLSv1.3,accepted X25519MLKEM768
+39,health,Mayo Clinic,mayoclinic.org,www.mayoclinic.org,PQ,TLSv1.3,accepted X25519MLKEM768
+40,health,Cleveland Clinic,clevelandclinic.org,my.clevelandclinic.org,PQ,TLSv1.3,accepted X25519MLKEM768
+41,health,UnitedHealthcare,uhc.com,www.uhc.com,PQ,TLSv1.3,accepted X25519MLKEM768
+42,health,Cigna,cigna.com,www.cigna.com,not PQ,,refused the PQ-only offer
+43,health,Aetna,aetna.com,www.aetna.com,PQ,TLSv1.3,accepted X25519MLKEM768
+44,health,Anthem,anthem.com,www.anthem.com,PQ,TLSv1.3,accepted X25519MLKEM768
+45,health,Humana,humana.com,,no website,,could not load homepage
+46,health,Blue Cross Blue Shield,bcbs.com,,no website,,could not load homepage
+47,health,CVS,cvs.com,www.cvs.com,PQ,TLSv1.3,accepted X25519MLKEM768
+48,health,Walgreens,walgreens.com,www.walgreens.com,PQ,TLSv1.3,accepted X25519MLKEM768
+49,health,GoodRx,goodrx.com,www.goodrx.com,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+50,health,Teladoc,teladoc.com,www.teladochealth.com,PQ,TLSv1.3,accepted X25519MLKEM768
+51,health,Zocdoc,zocdoc.com,www.zocdoc.com,PQ,TLSv1.3,accepted X25519MLKEM768
+52,health,Intermountain Health,intermountainhealthcare.org,www.intermountainhealth.org,PQ,TLSv1.3,accepted X25519MLKEM768
+53,health,Centura / CommonSpirit,commonspirit.org,www.commonspirit.org,PQ,TLSv1.3,accepted X25519MLKEM768
+54,health,Denver Health,denverhealth.org,www.denverhealth.org,PQ,TLSv1.3,accepted X25519MLKEM768
+55,health,Children's Hospital Colorado,childrenscolorado.org,www.childrenscolorado.org,PQ,TLSv1.3,accepted X25519MLKEM768
+56,university,CU Boulder,colorado.edu,www.colorado.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+57,university,CU Denver / Anschutz,ucdenver.edu,www.cudenver.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+58,university,CU Colorado Springs,uccs.edu,www.uccs.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+59,university,Colorado State University,colostate.edu,www.colostate.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+60,university,Colorado School of Mines,mines.edu,www.mines.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+61,university,University of Denver,du.edu,www.du.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+62,university,University of Northern Colorado,unco.edu,www.unco.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+63,university,Metropolitan State University of Denver,msudenver.edu,www.msudenver.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+64,university,MIT,mit.edu,web.mit.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+65,university,Stanford,stanford.edu,www.stanford.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+66,university,Harvard,harvard.edu,www.harvard.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+67,university,UC Berkeley,berkeley.edu,www.berkeley.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+68,university,Carnegie Mellon,cmu.edu,www.cmu.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+69,university,University of Michigan,umich.edu,umich.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+70,university,Georgia Tech,gatech.edu,www.gatech.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+71,university,University of Illinois,illinois.edu,,no website,,could not load homepage
+72,university,UT Austin,utexas.edu,www.utexas.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+73,university,University of Washington,washington.edu,www.washington.edu,not PQ,,refused the PQ-only offer
+74,university,UCLA,ucla.edu,www.ucla.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+75,university,Cornell,cornell.edu,www.cornell.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+76,university,Princeton,princeton.edu,www.princeton.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+77,university,Yale,yale.edu,www.yale.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+78,university,Columbia,columbia.edu,columbia.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+79,university,Purdue,purdue.edu,purdue.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+80,university,Arizona State,asu.edu,www.asu.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+81,university,University of Wisconsin,wisc.edu,www.wisc.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+82,university,University of Minnesota,umn.edu,,no website,,could not load homepage
+83,university,Ohio State,osu.edu,www.osu.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+84,university,Penn State,psu.edu,www.psu.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+85,university,NYU,nyu.edu,,no website,,could not load homepage
+86,university,USC,usc.edu,usc.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+87,university,UC San Diego,ucsd.edu,ucsd.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+88,university,Caltech,caltech.edu,www.caltech.edu,PQ,TLSv1.3,accepted X25519MLKEM768
+89,university,University of Utah,utah.edu,www.utah.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+90,government,IRS,irs.gov,www.irs.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+91,government,Social Security,ssa.gov,,no website,,could not load homepage
+92,government,Login.gov,login.gov,login.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+93,government,Federal Student Aid,studentaid.gov,studentaid.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+94,government,USPS,usps.com,www.usps.com,PQ,TLSv1.3,accepted X25519MLKEM768
+95,government,Veterans Affairs,va.gov,www.va.gov,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+96,government,Medicare,medicare.gov,www.medicare.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+97,government,HealthCare.gov,healthcare.gov,www.healthcare.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+98,government,USCIS,uscis.gov,www.uscis.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+99,government,State Department,state.gov,www.state.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+100,government,Treasury Direct,treasurydirect.gov,treasurydirect.gov,not PQ,,refused the PQ-only offer
+101,government,Colorado.gov,colorado.gov,www.colorado.gov,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+102,government,City of Boulder,bouldercolorado.gov,bouldercolorado.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+103,government,Denver,denvergov.org,denvergov.org,not PQ,,refused the PQ-only offer
+104,government,California,ca.gov,www.ca.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+105,government,New York State,ny.gov,www.ny.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+106,government,Texas,texas.gov,www.texas.gov,PQ,TLSv1.3,accepted X25519MLKEM768
+107,shopping,Amazon,amazon.com,www.amazon.com,PQ,TLSv1.3,accepted X25519MLKEM768
+108,shopping,Walmart,walmart.com,www.walmart.com,PQ,TLSv1.3,accepted X25519MLKEM768
+109,shopping,Target,target.com,www.target.com,PQ,TLSv1.3,accepted X25519MLKEM768
+110,shopping,eBay,ebay.com,www.ebay.com,PQ,TLSv1.3,accepted X25519MLKEM768
+111,shopping,Best Buy,bestbuy.com,,no website,,could not load homepage
+112,shopping,Etsy,etsy.com,www.etsy.com,PQ,TLSv1.3,accepted X25519MLKEM768
+113,shopping,Costco,costco.com,www.costco.com,PQ,TLSv1.3,accepted X25519MLKEM768
+114,shopping,Home Depot,homedepot.com,www.homedepot.com,PQ,TLSv1.3,accepted X25519MLKEM768
+115,shopping,Lowe's,lowes.com,www.lowes.com,PQ,TLSv1.3,accepted X25519MLKEM768
+116,shopping,King Soopers (Colorado),kingsoopers.com,www.kingsoopers.com,PQ,TLSv1.3,accepted X25519MLKEM768
+117,shopping,Kroger,kroger.com,www.kroger.com,PQ,TLSv1.3,accepted X25519MLKEM768
+118,shopping,Nike,nike.com,www.nike.com,PQ,TLSv1.3,accepted X25519MLKEM768
+119,shopping,Apple,apple.com,www.apple.com,PQ,TLSv1.3,accepted X25519MLKEM768
+120,shopping,Wayfair,wayfair.com,www.wayfair.com,PQ,TLSv1.3,accepted X25519MLKEM768
+121,shopping,Macy's,macys.com,www.macys.com,PQ,TLSv1.3,accepted X25519MLKEM768
+122,shopping,Chewy,chewy.com,www.chewy.com,PQ,TLSv1.3,accepted X25519MLKEM768
+123,shopping,Instacart,instacart.com,www.instacart.com,PQ,TLSv1.3,accepted X25519MLKEM768
+124,shopping,DoorDash,doordash.com,www.doordash.com,PQ,TLSv1.3,accepted X25519MLKEM768
+125,shopping,Uber,uber.com,www.uber.com,PQ,TLSv1.3,accepted X25519MLKEM768
+126,shopping,Temu,temu.com,www.temu.com,not PQ,,refused the PQ-only offer
+127,shopping,Shein,shein.com,us.shein.com,PQ,TLSv1.3,accepted X25519MLKEM768
+128,shopping,Sephora,sephora.com,www.sephora.com,PQ,TLSv1.3,accepted X25519MLKEM768
+129,shopping,Ulta,ulta.com,www.ulta.com,PQ,TLSv1.3,accepted X25519MLKEM768
+130,shopping,Newegg,newegg.com,www.newegg.com,PQ,TLSv1.3,accepted X25519MLKEM768
+131,shopping,Chipotle,chipotle.com,www.chipotle.com,PQ,TLSv1.3,accepted X25519MLKEM768
+132,shopping,Starbucks,starbucks.com,www.starbucks.com,PQ,TLSv1.3,accepted X25519MLKEM768
+133,email_social,Google / Gmail,google.com,www.google.com,PQ,TLSv1.3,accepted X25519MLKEM768
+134,email_social,Outlook,outlook.live.com,outlook.live.com,error,,write:errno=104
+135,email_social,Yahoo,yahoo.com,www.yahoo.com,PQ,TLSv1.3,accepted X25519MLKEM768
+136,email_social,Proton,proton.me,proton.me,PQ,TLSv1.3,accepted X25519MLKEM768
+137,email_social,iCloud,icloud.com,www.icloud.com,PQ,TLSv1.3,accepted X25519MLKEM768
+138,email_social,Facebook,facebook.com,www.facebook.com,PQ,TLSv1.3,accepted X25519MLKEM768
+139,email_social,Instagram,instagram.com,www.instagram.com,PQ,TLSv1.3,accepted X25519MLKEM768
+140,email_social,X (Twitter),x.com,x.com,PQ,TLSv1.3,accepted X25519MLKEM768
+141,email_social,LinkedIn,linkedin.com,linkedin.com,PQ,TLSv1.3,accepted X25519MLKEM768
+142,email_social,Reddit,reddit.com,www.reddit.com,PQ,TLSv1.3,accepted X25519MLKEM768
+143,email_social,Discord,discord.com,discord.com,PQ,TLSv1.3,accepted X25519MLKEM768
+144,email_social,Snapchat,snapchat.com,www.snapchat.com,PQ,TLSv1.3,accepted X25519MLKEM768
+145,email_social,TikTok,tiktok.com,www.tiktok.com,PQ,TLSv1.3,accepted X25519MLKEM768
+146,email_social,Pinterest,pinterest.com,www.pinterest.com,PQ,TLSv1.3,accepted X25519MLKEM768
+147,email_social,Tumblr,tumblr.com,www.tumblr.com,PQ,TLSv1.3,accepted X25519MLKEM768
+148,entertainment,Netflix,netflix.com,www.netflix.com,not PQ,,refused the PQ-only offer
+149,entertainment,Spotify,spotify.com,open.spotify.com,PQ,TLSv1.3,accepted X25519MLKEM768
+150,entertainment,Hulu,hulu.com,www.hulu.com,PQ,TLSv1.3,accepted X25519MLKEM768
+151,entertainment,Disney+,disneyplus.com,www.disneyplus.com,PQ,TLSv1.3,accepted X25519MLKEM768
+152,entertainment,Max,max.com,www.hbomax.com,PQ,TLSv1.3,accepted X25519MLKEM768
+153,entertainment,YouTube,youtube.com,www.youtube.com,PQ,TLSv1.3,accepted X25519MLKEM768
+154,entertainment,Twitch,twitch.tv,www.twitch.tv,PQ,TLSv1.3,accepted X25519MLKEM768
+155,entertainment,Steam,steampowered.com,store.steampowered.com,PQ,TLSv1.3,accepted X25519MLKEM768
+156,entertainment,Epic Games,epicgames.com,store.epicgames.com,PQ,TLSv1.3,accepted X25519MLKEM768
+157,entertainment,Roblox,roblox.com,www.roblox.com,PQ,TLSv1.3,accepted X25519MLKEM768
+158,entertainment,PlayStation,playstation.com,www.playstation.com,not PQ,,refused the PQ-only offer
+159,entertainment,Xbox,xbox.com,www.xbox.com,PQ,TLSv1.3,accepted X25519MLKEM768
+160,entertainment,Ticketmaster,ticketmaster.com,www.ticketmaster.com,PQ,TLSv1.3,accepted X25519MLKEM768
+161,work_school,Canvas LMS,instructure.com,www.instructure.com,PQ,TLSv1.3,accepted X25519MLKEM768
+162,work_school,GitHub,github.com,github.com,not PQ,,refused the PQ-only offer
+163,work_school,Zoom,zoom.us,www.zoom.com,PQ,TLSv1.3,accepted X25519MLKEM768
+164,work_school,Slack,slack.com,slack.com,PQ,TLSv1.3,accepted X25519MLKEM768
+165,work_school,Notion,notion.so,www.notion.com,PQ,TLSv1.3,accepted X25519MLKEM768
+166,work_school,Dropbox,dropbox.com,www.dropbox.com,PQ,TLSv1.3,accepted X25519MLKEM768
+167,work_school,Microsoft 365,office.com,m365.cloud.microsoft,error,,write:errno=104
+168,work_school,Adobe,adobe.com,www.adobe.com,PQ,TLSv1.3,accepted X25519MLKEM768
+169,work_school,Canva,canva.com,www.canva.com,PQ,TLSv1.3,accepted X25519MLKEM768
+170,work_school,Handshake,joinhandshake.com,joinhandshake.com,PQ,TLSv1.3,accepted X25519MLKEM768
+171,work_school,Indeed,indeed.com,indeed.com,PQ,TLSv1.3,accepted X25519MLKEM768
+172,work_school,Quizlet,quizlet.com,quizlet.com,PQ,TLSv1.3,accepted X25519MLKEM768
+173,work_school,Chegg,chegg.com,www.chegg.com,PQ,TLSv1.3,accepted X25519MLKEM768
+174,work_school,Duolingo,duolingo.com,www.duolingo.com,PQ,TLSv1.3,accepted X25519MLKEM768
+175,work_school,ChatGPT,chatgpt.com,chatgpt.com,PQ,TLSv1.3,accepted X25519MLKEM768
+176,work_school,Claude,claude.ai,claude.ai,PQ,TLSv1.3,accepted X25519MLKEM768
+177,work_school,Salesforce,salesforce.com,www.salesforce.com,PQ,TLSv1.3,accepted X25519MLKEM768
+178,work_school,Workday,workday.com,www.workday.com,PQ,TLSv1.3,accepted X25519MLKEM768
+179,work_school,Atlassian,atlassian.com,www.atlassian.com,PQ,TLSv1.3,accepted X25519MLKEM768
+180,health,UCHealth My Health Connection (patient portal),myhealthconnection.uchealth.org,,no website,,could not load homepage
+181,university,CU Boulder Buff Portal,buffportal.colorado.edu,fedauth.colorado.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+182,university,CU Boulder Canvas,canvas.colorado.edu,fedauth.colorado.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+183,university,Colorado College,coloradocollege.edu,,no website,,could not load homepage
+184,university,Regis University,regis.edu,www.regis.edu,not PQ,,refused the PQ-only offer
+185,university,Front Range Community College,frontrange.edu,frontrange.edu,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+186,k12_school,Peak to Peak Charter School,peaktopeak.org,www.peaktopeak.org,PQ,TLSv1.3,accepted X25519MLKEM768
+187,k12_school,Boulder Valley School District,bvsd.org,www.bvsd.org,PQ,TLSv1.3,accepted X25519MLKEM768
+188,k12_school,St. Vrain Valley Schools,svvsd.org,www.svvsd.org,PQ,TLSv1.3,accepted X25519MLKEM768
+189,k12_school,Infinite Campus,infinitecampus.com,www.infinitecampus.com,PQ,TLSv1.3,accepted X25519MLKEM768
+190,k12_school,PowerSchool,powerschool.com,www.powerschool.com,PQ,TLSv1.3,accepted X25519MLKEM768
+191,k12_school,College Board,collegeboard.org,www.collegeboard.org,PQ,TLSv1.3,accepted X25519MLKEM768
+192,k12_school,Common App,commonapp.org,www.commonapp.org,PQ,TLSv1.3,accepted X25519MLKEM768
+193,work_school,Gradescope,gradescope.com,www.gradescope.com,not PQ,TLSv1.2,fell back to TLS 1.2 (no PQ possible)
+194,work_school,Ed Discussion,edstem.org,edstem.org,PQ,TLSv1.3,accepted X25519MLKEM768
+195,work_school,Piazza,piazza.com,piazza.com,error,,Connecting to 184.197.179.248
+196,utilities,Xcel Energy,xcelenergy.com,my.xcelenergy.com,PQ,TLSv1.3,accepted X25519MLKEM768
+197,utilities,Xfinity,xfinity.com,www.xfinity.com,PQ,TLSv1.3,accepted X25519MLKEM768
+198,utilities,Verizon,verizon.com,www.verizon.com,PQ,TLSv1.3,accepted X25519MLKEM768
+199,utilities,T-Mobile,t-mobile.com,www.t-mobile.com,PQ,TLSv1.3,accepted X25519MLKEM768
+200,utilities,AT&T,att.com,www.att.com,PQ,TLSv1.3,accepted X25519MLKEM768
+201,utilities,RTD Denver,rtd-denver.com,www.rtd-denver.com,PQ,TLSv1.3,accepted X25519MLKEM768
