@@ -132,9 +132,38 @@ Added 22 sites: my UCHealth patient portal, CU Boulder Buff Portal and Canvas, m
 - The top 10,000 includes many adult, gambling and piracy sites, since it ranks by traffic. Most use Cloudflare, which turns PQ on automatically.
 - Next: compare by rank (top 100 vs. 1,000 vs. 10,000) and by country domain (.gov, .edu, .ru, .cn and so on).
 
+## Day 6 (Dec 22, 2026): Follow the password (login pages)
+
+`python3 find_login.py results_categories.csv` opened each website in a robot browser (Playwright), looked for a password box, and followed "Sign in" links up to 2 clicks. It found a sign-in form on **69 of 187** websites and recorded every server each sign-in page talked to (861 different servers in total). Then `python3 scan_login_hosts.py` ran the quantum-safe test on all of those servers and graded each site. Full data is in `login_pages.csv` and `login_results.csv`.
+
+Grades: **A** = every server on the sign-in page is PQ. **B** = the servers that handle my password are PQ, but some other server on the page (ads, analytics, images) is not. **F** = a server that handles my password is NOT PQ.
+
+| Grade | Sites |
+| --- | --- |
+| A | 26 |
+| B | 37 |
+| F | 6 |
+
+**The 6 F sites** (password goes over a connection that is not quantum-safe):
+- **UCHealth**: the homepage is PQ, but the patient portal login (`mychart.uchealth.org`) is not. This was the only site where the homepage looks safe but the password path isn't, and it protects health records.
+- **Citi** (a big bank), **Veterans Affairs** (va.gov), **Netflix**, **GitHub**, and **Gradescope** (which CU uses for homework).
+
+**The opposite also happens:** Cigna, Denver and PlayStation have homepages that are NOT PQ, but their login servers are PQ (grade B). So checking only the homepage gives the wrong answer both ways. That's why following the password matters.
+
+**B is the most common grade (37 sites).** Almost every big site loads some outside servers (trackers, ad and image servers) that aren't PQ. Those don't see my password, but they do see what I'm doing on the page.
+
+Password path PQ by category: payments, universities (only 2 found), shopping, email/social, K-12 and utilities 100%; banks 93%; entertainment 89%; government 86%; health 80%; work and school 75%.
+
+**What the crawler missed (118 sites), and why:**
+1. University and school homepages usually have no sign-in link. Students log in on a separate site (like CU's fedauth). These need the login address added by hand to `login_urls_manual.csv`.
+2. Email-first logins (Experian, Verizon, Aetna, TikTok and others) ask for your email first and only show the password box after you click Next. The crawler only counts a password box, so it misses these.
+3. Some sites blocked the robot browser (USAA, Fidelity, Anthem, studentaid.gov, Credit Karma).
+
+Limitation: some sites send the password to a server through JavaScript only when you press Submit. The crawler never submits anything, so it can't always see that server.
+
 ## Where to pick up next
 
-1. Move to the laptop: install Ubuntu (WSL), set up Git, and download the repo from GitHub. On the laptop, `top-1m.csv.zip` must be downloaded again with `wget https://tranco-list.eu/top-1m.csv.zip`.
-2. Set up Playwright and run `find_login.py` on `results_categories.csv` (layer 3: login pages).
-3. Fix "no website" results caused by bot blocking, and look at the Microsoft errors.
-4. Look at the 10,000-site results.
+1. Dec 26: improve coverage. Add university and school login addresses to `login_urls_manual.csv`, count email-first sign-in pages, retry blocked sites, fix the "no website" homepage results, and hand-check 10 sites.
+2. Dec 27: charts.
+3. Dec 28-31: Firefox extension.
+4. At the end: move everything to the laptop (WSL, `gh repo clone`, re-download `top-1m.csv.zip`, venv and Playwright).
