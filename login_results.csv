@@ -1,0 +1,70 @@
+category,name,domain,homepage_status,password_path,password_path_pq,weakest_link,other_servers,other_servers_not_pq,not_pq_examples,grade
+bank,Chase,chase.com,PQ,www.chase.com (PQ),yes,,8,3,5g3kt0kjjhvv556x2sxk6ufshl55a6cg5z3vge4j0d36d8d43df747b0sac.d.aa.online-metrix.net;h64.online-metrix.net;page-format.chase.com,B
+bank,Wells Fargo,wellsfargo.com,PQ,www.wellsfargo.com (PQ) > connect.secure.wellsfargo.com (PQ),yes,,17,3,adobedc.demdex.net;b.videoamp.com;pdx-col.eum-appdynamics.com,B
+bank,Citi,citi.com,not PQ,www.citi.com (not PQ),no,www.citi.com,40,7,89oebq5kmbli3gip6d6dx2wpv5nmvevvcladt2nbc1be2e7203629db4sac.d.aa.online-metrix.net;adobedc.demdex.net;content22.online.citi.com;h.online-metrix.net;h64.online-metrix.net,F
+bank,U.S. Bank,usbank.com,PQ,www.usbank.com (PQ),yes,,58,5,451-rqs-232.mktoresp.com;5093.global.siteimproveanalytics.io;adobedc.demdex.net;obs.roundprincethere.com;smetrics.usbank.com,B
+bank,Capital One,capitalone.com,PQ,www.capitalone.com (PQ),yes,,28,1,smetrics.capitalone.com,B
+bank,Truist,truist.com,PQ,www.truist.com (PQ) > dias.bank.truist.com (PQ),yes,,61,12,adobedc.demdex.net;edge.truist.com;idpix.media6degrees.com;idxgm.rtactivate.com;load77.exelator.com,B
+bank,Discover,discover.com,PQ,www.discover.com (PQ) > portal.discover.com (PQ),yes,,28,7,adobedc.demdex.net;content.discover.com;h.online-metrix.net;h64.online-metrix.net;o7f2hmf6wqpj55dortdgvgnuata3nodrut5tbn4wb868bd568b521afesac.d.aa.online-metrix.net,B
+bank,Ally,ally.com,PQ,www.ally.com (PQ),yes,,5,2,edge.adobedc.net;frontdoor.knotch.it,B
+bank,Navy Federal Credit Union,navyfederal.org,PQ,digitalomni.navyfederal.org (PQ),yes,,15,5,5jdpqg2fqm7nceqlztcxi76e6cegz3b7673fe27y1ac133b01dbae0fcsac.d.aa.online-metrix.net;analytics.navyfederal.org;h.online-metrix.net;h64.online-metrix.net;img2021.navyfederal.org,B
+bank,Vanguard,vanguard.com,PQ,login.vanguard.com (PQ),yes,,73,20,20860028p.rfihub.com;20879319p.rfihub.com;a.rfihub.com;analytics-fe.digital-cloud-prem.medallia.com;d23ew8hiexyolo4qdjjcw2mc37rqj6f6summxl4eb3292944745ce08bsac.d.aa.online-metrix.net,B
+bank,Robinhood,robinhood.com,PQ,robinhood.com (PQ),yes,,20,0,,A
+bank,Bellco Credit Union (Colorado),bellco.org,PQ,www.bellco.org (PQ) > myaccounts.bellco.org (PQ),yes,,28,3,78124.global.siteimproveanalytics.io;pixel.mathtag.com;sp.analytics.yahoo.com,B
+bank,Canvas Credit Union (Colorado),canvas.org,PQ,www.canvas.org (PQ),yes,,43,7,6084148.global.siteimproveanalytics.io;arttrk.com;load77.exelator.com;loadm.exelator.com;refer.canvas.org,B
+bank,Alpine Bank (Colorado),alpinebank.com,PQ,www.alpinebank.com (PQ) > online.alpinebank.com (PQ),yes,,2,0,,A
+payments,Venmo,venmo.com,PQ,id.venmo.com (PQ) > geo.ddc.venmo.com (PQ),yes,,6,0,,A
+payments,TurboTax,turbotax.intuit.com,PQ,myturbotax.intuit.com (PQ),yes,,71,16,aec.intuit.com;collect.tealiumiq.com;collector-48007.us.tvsquared.com;eventbus.intuit.com;experimentassignment.api.intuit.com,B
+payments,Stripe,stripe.com,PQ,dashboard.stripe.com (PQ),yes,,47,3,apm.yahoo.co.jp;b91.yahoo.co.jp;s.yimg.jp,B
+health,Kaiser Permanente,kp.org,PQ,identityauth.kaiserpermanente.org (PQ),yes,,16,3,492-nqu-014.mktoresp.com;adobedc.demdex.net;smetrics2.kaiserpermanente.org,B
+health,UCHealth (Colorado),uchealth.org,PQ,www.uchealth.org (PQ) > mychart.uchealth.org (not PQ),no,mychart.uchealth.org,18,0,,F
+health,Cigna,cigna.com,not PQ,p.universal-login.cigna.com (error),yes,,20,4,clientstream.launchdarkly.com;pageguard.feroot.com;smetrics.cigna.com;tlt.cigna.com,B
+health,Teladoc,teladoc.com,PQ,member.teladoc.com (PQ),yes,,7,1,api2.amplitude.com,B
+health,Intermountain Health,intermountainhealthcare.org,PQ,mychart.intermountainhealth.org (PQ),yes,,7,1,clientstream.launchdarkly.com,B
+university,Georgia Tech,gatech.edu,PQ,sso.gatech.edu (PQ),yes,,1,0,,A
+university,Arizona State,asu.edu,PQ,weblogin.asu.edu (PQ),yes,,4,0,,A
+government,Login.gov,login.gov,PQ,secure.login.gov (PQ),yes,,4,0,,A
+government,USPS,usps.com,PQ,verified.usps.com (PQ),yes,,10,0,,A
+government,Veterans Affairs,va.gov,not PQ,www.va.gov (not PQ) > public.govdelivery.com (not PQ),no,www.va.gov,3,1,api.va.gov,F
+government,HealthCare.gov,healthcare.gov,PQ,www.healthcare.gov (PQ),yes,,17,1,adobedc.demdex.net,B
+government,USCIS,uscis.gov,PQ,myaccount.uscis.gov (PQ),yes,,15,0,,A
+government,Denver,denvergov.org,not PQ,denverresidents.b2clogin.com (error),yes,,5,1,1302574.global.siteimproveanalytics.io,B
+government,Texas,texas.gov,PQ,txt.texas.gov (PQ),yes,,4,0,,A
+shopping,Amazon,amazon.com,PQ,www.amazon.com (PQ),yes,,10,5,fls-na.amazon.com;ib.adnxs.com;loadus.exelator.com;unagi-na.amazon.com;unagi.amazon.com,B
+shopping,Target,target.com,PQ,www.target.com (PQ),yes,,11,0,,A
+shopping,Costco,costco.com,PQ,signin.costco.com (PQ),yes,,8,1,smetrics.costco.com,B
+shopping,Home Depot,homedepot.com,PQ,www.homedepot.com (PQ),yes,,5,1,1879f502b21e4251af0786676c275b6e-1ad356638475.cdn.forter.com,B
+shopping,Instacart,instacart.com,PQ,www.instacart.com (PQ),yes,,10,1,na-data.kameleoon.io,B
+shopping,Shein,shein.com,PQ,us.shein.com (PQ),yes,,16,2,trc-events.taboola.com;www.srmdata-us.com,B
+shopping,Ulta,ulta.com,PQ,www.ulta.com (PQ),yes,,90,19,20870592p.rfihub.com;20870594p.rfihub.com;a.rfihub.com;analytics-fe.digital-cloud-us-main.medallia.com;api.tvpage.com,B
+shopping,Chipotle,chipotle.com,PQ,www.chipotle.com (PQ),yes,,2,1,metrics.chipotle.com,B
+shopping,Starbucks,starbucks.com,PQ,auth.starbucks.com (PQ),yes,,14,1,resources.xg4ken.com,B
+email_social,Google / Gmail,google.com,PQ,accounts.google.com (PQ),yes,,1,0,,A
+email_social,Yahoo,yahoo.com,PQ,login.yahoo.com (PQ),yes,,118,50,ad.turn.com;ads.pubmatic.com;ap.lijit.com;bh.contextweb.com;bttrack.com,B
+email_social,Proton,proton.me,PQ,account.proton.me (PQ),yes,,1,0,,A
+email_social,Facebook,facebook.com,PQ,www.facebook.com (PQ),yes,,2,0,,A
+email_social,Instagram,instagram.com,PQ,www.instagram.com (PQ),yes,,2,0,,A
+email_social,LinkedIn,linkedin.com,PQ,www.linkedin.com (PQ),yes,,6,0,,A
+email_social,Discord,discord.com,PQ,discord.com (PQ),yes,,0,0,,A
+email_social,Snapchat,snapchat.com,PQ,www.snapchat.com (PQ),yes,,2,0,,A
+email_social,Pinterest,pinterest.com,PQ,www.pinterest.com (PQ),yes,,10,0,,A
+email_social,Tumblr,tumblr.com,PQ,www.tumblr.com (PQ),yes,,3,0,,A
+entertainment,Netflix,netflix.com,not PQ,www.netflix.com (not PQ),no,www.netflix.com,11,5,assets.nflxext.com;help.nflxext.com;logs.netflix.com;occ-0-2794-2218.1.nflxso.net;occ.a.nflxso.net,F
+entertainment,Spotify,spotify.com,PQ,accounts.spotify.com (PQ),yes,,9,0,,A
+entertainment,Hulu,hulu.com,PQ,auth.hulu.com (PQ),yes,,27,7,b.videoamp.com;collect.tealiumiq.com;collector-1564.tvsquared.com;disneyplus.bn5x.net;sp.analytics.yahoo.com,B
+entertainment,Disney+,disneyplus.com,PQ,www.disneyplus.com (PQ),yes,,38,3,disneyplus.bn5x.net;log.go.com;sp.analytics.yahoo.com,B
+entertainment,YouTube,youtube.com,PQ,accounts.google.com (PQ),yes,,2,0,,A
+entertainment,Steam,steampowered.com,PQ,store.steampowered.com (PQ),yes,,3,0,,A
+entertainment,Roblox,roblox.com,PQ,www.roblox.com (PQ),yes,,17,0,,A
+entertainment,PlayStation,playstation.com,not PQ,my.account.sony.com (PQ),yes,,21,3,analytics-fe.digital-cloud.medallia.eu;io.playstation.com;smetrics.aem.playstation.com,B
+entertainment,Xbox,xbox.com,PQ,login.live.com (error),yes,,19,2,msftenterprise.sc.omtrdc.net;target.microsoft.com,B
+work_school,GitHub,github.com,not PQ,github.com (not PQ),no,github.com,3,1,collector.github.com,F
+work_school,Zoom,zoom.us,PQ,zoom.us (PQ),yes,,55,6,35.85.84.151;api2.amplitude.com;collector-29673.us.tvsquared.com;s.yimg.jp;scout.salesloft.com,B
+work_school,Slack,slack.com,PQ,slack.com (PQ),yes,,31,0,,A
+work_school,Notion,notion.so,PQ,app.notion.com (PQ),yes,,29,2,b.clarity.ms;www.clarity.ms,B
+work_school,Dropbox,dropbox.com,PQ,www.dropbox.com (PQ),yes,,49,6,077-zjt-858.mktoresp.com;bttrack.com;cj.dotomi.com;s.yimg.jp;tags.srv.stackadapt.com,B
+work_school,Atlassian,atlassian.com,PQ,id.atlassian.com (PQ),yes,,14,1,obs.roundprincethere.com,B
+k12_school,St. Vrain Valley Schools,svvsd.org,PQ,login.microsoftonline.com (PQ),yes,,5,0,,A
+work_school,Gradescope,gradescope.com,not PQ,www.gradescope.com (not PQ),no,www.gradescope.com,9,0,,F
+work_school,Ed Discussion,edstem.org,PQ,edstem.org (PQ),yes,,1,0,,A
+utilities,Xcel Energy,xcelenergy.com,PQ,my.xcelenergy.com (PQ),yes,,22,2,tag.simpli.fi;tags.srv.stackadapt.com,B
