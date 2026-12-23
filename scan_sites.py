@@ -62,8 +62,21 @@ def find_landing_host(domain):
         return None
 
 
+# Only for the hand-picked list (--list): every site on it is a real website, so if our
+# simple web request is blocked (some sites block anything that isn't a real browser),
+# test www.domain and domain directly with openssl instead of giving up.
+DIRECT_FALLBACK = False
+
+
 def check_site(site):
     landing = find_landing_host(site["domain"])
+    if landing is None and DIRECT_FALLBACK:
+        for host in (f"www.{site['domain']}", site["domain"]):
+            result = scan_host(host)
+            if result["status"] != "error":
+                return {**site, "landing_host": host, "status": result["status"],
+                        "tls_version": result["tls_version"],
+                        "detail": result["detail"] + " (homepage blocked our request; tested the server directly)"}
     if landing is None:
         return {**site, "landing_host": "", "status": "no website", "tls_version": "",
                 "detail": "could not load homepage"}
@@ -80,6 +93,8 @@ def main():
     elif len(args) == 2 and args[0] == "--list":
         sites = load_site_list(args[1])
         output_file = "results_categories.csv"
+        global DIRECT_FALLBACK
+        DIRECT_FALLBACK = True
     else:
         print(__doc__)
         return

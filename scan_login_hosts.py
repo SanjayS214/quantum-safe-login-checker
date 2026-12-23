@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from scan import scan_host
 
 INPUT_FILE = "login_pages.csv"
+HOMEPAGE_FILE = "results_categories.csv"  # newest homepage results (from scan_sites.py --list)
 OUTPUT_FILE = "login_results.csv"
 WORKERS = 16
 
@@ -29,6 +30,15 @@ WORKERS = 16
 def main():
     with open(INPUT_FILE) as f:
         sites = [r for r in csv.DictReader(f) if r["found"] == "yes"]
+
+    # Use the newest homepage result for each site (it may have been rescanned since the crawl).
+    try:
+        with open(HOMEPAGE_FILE) as f:
+            newest = {r["domain"]: r["status"] for r in csv.DictReader(f)}
+        for site in sites:
+            site["homepage_status"] = newest.get(site["domain"], site["homepage_status"])
+    except FileNotFoundError:
+        pass
 
     # 1. Collect every server name we need to test, so each one is tested only once.
     all_hosts = set()
@@ -40,7 +50,8 @@ def main():
     print(f"{len(sites)} sites with a login form. Testing {len(all_hosts)} different servers...\n")
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        status = {r["host"]: r["status"] for r in pool.map(scan_host, sorted(all_hosts))}
+        scans = {r["host"]: r for r in pool.map(scan_host, sorted(all_hosts))}
+    status = {h: r["status"] for h, r in scans.items()}
 
     # 2. Grade each site.
     results = []
@@ -94,6 +105,16 @@ def main():
     print(f"\nHomepage is PQ but the password path is NOT: {len(surprise)} sites")
     for r in surprise:
         print(f"  {r['name']}: weakest link {r['weakest_link']}")
+    # Servers on a password path that COULD do PQ but pick something older for real browsers.
+    path_hosts = set()
+    for site in sites:
+        path_hosts.update(site[k] for k in ("login_host", "form_frame_host", "form_action_host") if site[k])
+    capable = sorted(h for h in path_hosts if scans.get(h, {}).get("pq_capable") == "yes"
+                     and status.get(h) == "not PQ")
+    print(f"\nPassword servers that CAN do PQ but don't pick it for a browser: {len(capable)}")
+    for h in capable:
+        print(f"  {h}: {scans[h]['key_exchange']}")
+
     grades = defaultdict(int)
     for r in results:
         grades[r["grade"]] += 1

@@ -34,8 +34,9 @@ SIGN_IN_WORDS = re.compile(r"\b(sign ?in|log ?in|login|sign on|log on|online ban
 
 # CSS selectors: "an input box of type password", and boxes that look like an email/username box.
 PASSWORD_BOX = "input[type=password]"
-EMAIL_BOX = ("input[type=email], input[autocomplete=username], input[name*=user i], "
-             "input[name*=email i], input[id*=email i]")
+EMAIL_BOX = ("input[type=email], input[autocomplete=username], input[autocomplete=email], "
+             "input[name*=user i], input[id*=user i], input[name*=email i], input[id*=email i], "
+             "input[name*=login i]")
 
 
 def load_websites(input_file, limit):
@@ -95,14 +96,20 @@ def describe_all_frames(page):
     return best
 
 
-def find_sign_in_link(page):
-    """Return the first visible link or button whose text looks like 'Sign in', or None."""
+def find_sign_in_link(page, skip_texts=()):
+    """Return the first visible link or button whose text looks like 'Sign in', or None.
+
+    skip_texts: link texts we already clicked on this same page, so the second
+    click tries a NEW link (e.g. the "Log in" inside a menu) instead of the same one again.
+    """
     candidates = page.locator("a, button").filter(has_text=SIGN_IN_WORDS)
-    for i in range(min(candidates.count(), 10)):
+    for i in range(min(candidates.count(), 15)):
         element = candidates.nth(i)
         try:
             if element.is_visible():
                 text = " ".join(element.inner_text(timeout=1000).split())[:40]
+                if text in skip_texts:
+                    continue
                 return element, element.get_attribute("href"), text
         except Exception:
             continue
@@ -124,10 +131,19 @@ def follow(page, context, element, href):
     if len(context.pages) > pages_before:  # the link opened a new tab or pop-up
         page = context.pages[-1]
         page.wait_for_timeout(3000)
+    wait_for_login_box(page)
     return page
 
 
-def check_site(browser, row, manual_urls):
+def wait_for_login_box(page):
+    """Some sign-in pages draw the login box a few seconds late. Wait up to 6 more seconds for it."""
+    try:
+        page.wait_for_selector(f"{PASSWORD_BOX}, {EMAIL_BOX}", timeout=6000)
+    except Exception:
+        pass  # no box appeared; describe_all_frames will report that
+
+
+def check_site(browser, row, manual_urls, user_agent):
     result = {
         "rank": row["rank"], "category": row.get("category", ""), "name": row.get("name", ""),
         "domain": row["domain"], "homepage_status": row["status"],
@@ -135,7 +151,8 @@ def check_site(browser, row, manual_urls):
         "found": "no", "how": "", "password_field": "no", "email_field": "no",
         "form_action_host": "", "hosts": "",
     }
-    context = browser.new_context()
+    # Pretend to be normal Chrome: "HeadlessChrome" in the browser's name gets us blocked by many sites.
+    context = browser.new_context(user_agent=user_agent)
     page = context.new_page()
     hosts = set()
     # Every time any page in this browser asks any server for anything, remember the server.
@@ -151,6 +168,7 @@ def check_site(browser, row, manual_urls):
             hosts.clear()
             page.goto(manual_urls[row["domain"]], timeout=PAGE_TIMEOUT_MS, wait_until="domcontentloaded")
             page.wait_for_timeout(4000)
+            wait_for_login_box(page)
             form = describe_all_frames(page)
             result["how"] = "login address found by hand"
         elif form["hasPassword"]:
@@ -158,14 +176,18 @@ def check_site(browser, row, manual_urls):
         else:
             # Up to 2 clicks: some sites have "My Account" -> menu -> "Sign in".
             steps = []
+            tried = []
             for _ in range(2):
-                link = find_sign_in_link(page)
+                url_before = page.url
+                link = find_sign_in_link(page, tried)
                 if link is None:
                     break
                 element, href, text = link
                 steps.append(f"'{text}'")
                 hosts.clear()  # only count servers contacted by the sign-in page itself
                 page = follow(page, context, element, href)
+                # Same page still showing? Remember this text so the next click tries a different link.
+                tried = tried + [text] if page.url == url_before else []
                 form = describe_all_frames(page)
                 if form["hasPassword"] or form["hasEmail"]:
                     break
@@ -202,12 +224,23 @@ def main():
     results = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
+        # A second browser that only uses the older HTTP/1.1 protocol. Some sites (USAA, Fidelity)
+        # reject the robot browser's HTTP/2 connection with ERR_HTTP2_PROTOCOL_ERROR.
+        # This doesn't change the TLS (encryption) part we are testing.
+        browser_http1 = p.chromium.launch(args=["--disable-http2"])
+        blank = browser.new_page()
+        user_agent = blank.evaluate("navigator.userAgent").replace("HeadlessChrome", "Chrome")
+        blank.close()
         for row in sites:
-            r = check_site(browser, row, manual_urls)
+            r = check_site(browser, row, manual_urls, user_agent)
+            if "ERR_HTTP2" in r["how"]:
+                r = check_site(browser_http1, row, manual_urls, user_agent)
+                r["how"] += " (retried without HTTP/2)"
             results.append(r)
             print(f"{r['rank']:>4}  {(r['name'] or r['domain'])[:24]:<24} found={r['found']:<3} "
                   f"{r['login_host']:<28} {r['how']}")
         browser.close()
+        browser_http1.close()
 
     with open(OUTPUT_FILE, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=results[0].keys())

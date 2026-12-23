@@ -161,9 +161,94 @@ Password path PQ by category: payments, universities (only 2 found), shopping, e
 
 Limitation: some sites send the password to a server through JavaScript only when you press Submit. The crawler never submits anything, so it can't always see that server.
 
+## Day 7 (Dec 22, 2026, evening): hand check in a real browser
+
+To make sure the scanner is right, I checked 10 servers by hand in Microsoft Edge (F12, then the Security tab, which shows the "Key exchange" for the connection). The scanner matched on 9 of 10:
+
+| Site | What Edge showed | Scanner said | Match |
+| --- | --- | --- | --- |
+| github.com | TLS 1.3, X25519 | not PQ | yes |
+| www.chase.com | X25519MLKEM768 | PQ | yes |
+| www.citi.com | TLS 1.2, ECDHE_RSA with X25519 | not PQ | yes |
+| accounts.google.com | X25519MLKEM768 | PQ | yes |
+| www.uchealth.org (homepage) | X25519MLKEM768 | PQ | yes |
+| mychart.uchealth.org (patient portal) | TLS 1.2, ECDHE_RSA with P-256 | not PQ | yes |
+| www.gradescope.com | TLS 1.2, ECDHE_RSA with P-256 | not PQ | yes |
+| www.netflix.com | TLS 1.3, X25519 | not PQ | yes |
+| www.va.gov | TLS 1.2, ECDHE_RSA with P-256 | not PQ | yes |
+| login.microsoftonline.com (CU Boulder login) | TLS 1.3, P-384 | PQ (St. Vrain, graded A) | **no** (see below) |
+
+- The UCHealth finding holds up: the homepage uses quantum-safe key exchange, but the patient portal where you type your password uses old TLS 1.2 with P-256, which a future quantum computer could break.
+- Citi and UCHealth MyChart are still on TLS 1.2, which can't do post-quantum key exchange at all.
+- Something I noticed: Google and UCHealth's homepage used **QUIC** (HTTP/3, which runs over UDP). My scanner only tests the normal TCP connection. Here both gave the same answer, but it's a limitation to mention in the report.
+
+**Big surprise: CU Boulder's login moved to Microsoft.** Going to canvas.colorado.edu now sends me to `login.microsoftonline.com` (Microsoft's sign-in server, with a CU Boulder page on it), not fedauth.colorado.edu. Edge showed **TLS 1.3 with P-384**, which is not quantum-safe. So my CU password still doesn't travel on a quantum-safe connection, just on a different server.
+
+**This found a flaw in my scanner.** The crawler graded St. Vrain Valley Schools an A, and its login is also on login.microsoftonline.com. That's because my scanner only offers the quantum-safe option. When that's the only choice, Microsoft's server says yes. But a real browser offers several options, and Microsoft picks the old P-384 one. So my scanner measures "can this server do PQ?", not "does it actually use PQ with a normal browser?". I proved it with openssl. Offering only the PQ lock gave `Negotiated TLS1.3 group: X25519MLKEM768`. Offering the browser list (`-groups X25519MLKEM768:X25519:P-256:P-384`) gave `Peer Temp Key: ECDH, secp384r1, 384 bits` (P-384). **Fix:** scan.py version 2 now does the browser test first and records which lock the server picks. If that isn't PQ, it also runs the PQ-only test to see whether the server *could* do PQ (new column `pq_capable`).
+
+## Day 7 (Dec 22, 2026): crawler v2 + browser-style scanner (v2)
+
+Crawler v2 (login addresses found by hand in `login_urls_manual.csv`, waits for slow login boxes, tries a different link inside menus, looks like normal Chrome, retries without HTTP/2) found a sign-in form on **109 of 187** websites (was 69). Then `scan_login_hosts.py` tested 1,172 servers with scan.py v2, which offers the same locks a browser does and records which one the server picks.
+
+| Grade | Sites |
+| --- | --- |
+| A (everything PQ) | 33 |
+| B (password path PQ, some other server not) | 50 |
+| F (a password server is not PQ) | 26 |
+
+Password path PQ by category: payments, shopping, email/social and utilities 100%; banks 94%; entertainment 82%; work/school 80%; government 71%; health 67%; **K-12 33%; universities 29% (6 of 21)**.
+
+**Universities are by far the worst.** 15 of 21 universities send your password over a connection that isn't quantum-safe. That includes CU Boulder (Buff Portal and Canvas), UCCS, Mines, DU, Harvard, Carnegie Mellon, UT Austin, UW, UCLA, Penn State, USC, UCSD and Utah. Many of them (CU Boulder, UCCS, Penn State, USC, and St. Vrain schools) use **Microsoft's login server**, which picks the older P-384 when a browser connects. The ones that got an A: UC Berkeley, Georgia Tech, Columbia, Purdue, Arizona State, Wisconsin.
+
+**12 sites have a quantum-safe homepage but a password path that isn't:** UCHealth, UCCS, Mines, DU, Harvard, UT Austin, UCLA, Penn State, USC, Xbox (login.live.com, Microsoft again), St. Vrain and College Board. Looking only at the homepage would make all of these look safe.
+
+Other F's: Citi, Cigna, VA, Denver, Netflix, GitHub and Gradescope.
+
+Still missed (78 sites): bot blocking (USAA, Fidelity, Anthem, studentaid.gov, Credit Karma), email-first pages the crawler still doesn't recognize (Experian, Equifax, Medicare), and sites with no sign-in link found (many stores and hospitals).
+
+**Microsoft's login server isn't consistent.** The "CAN do PQ but doesn't pick it" list printed 0, even though earlier by hand login.microsoftonline.com accepted the PQ-only offer. When I tested again, the server at 20.190.190.193 just cut the connection (`write:errno=104`, "connection reset") when offered only PQ. Microsoft runs many servers behind that one name, and it looks like only some of them can do PQ so far, maybe a rollout in progress. Either way, a normal browser gets P-384 (I saw this in Edge and in openssl), so the grade (not PQ) is right.
+
+## Day 7 (Dec 22, 2026): homepage rescan with scan.py v2
+
+`python3 scan_sites.py --list sites_by_category.csv`, now with the browser-style test, plus a direct openssl test for sites that block our simple web request. **Every one of the 201 sites now has a result** (before, 14 were "no website" or errors). **171 of 201 homepages are PQ (85%).**
+
+| Category | PQ | not PQ | PQ rate |
+| --- | --- | --- | --- |
+| Payments | 10 | 0 | 100% |
+| K-12 schools | 7 | 0 | 100% |
+| Utilities | 6 | 0 | 100% |
+| Shopping | 25 | 1 | 96% |
+| Email and social | 14 | 1 | 93% |
+| Banks | 24 | 2 | 92% |
+| Health | 17 | 3 | 85% |
+| Entertainment | 11 | 2 | 85% |
+| Work and school | 18 | 4 | 82% |
+| Government | 13 | 4 | 76% |
+| Universities | 26 | 13 | 67% |
+
+Not PQ: Citi, FirstBank (Colorado), Cigna, GoodRx, the UCHealth patient portal, VA, Treasury Direct, Colorado.gov, Denver, Temu, Outlook, Netflix, PlayStation, GitHub, Microsoft 365, Gradescope, Piazza, and 13 universities (CU Boulder and its Buff Portal and Canvas, MIT, Carnegie Mellon, Illinois, UW, Yale, UCSD, Utah, Colorado College, Regis, Front Range).
+
+**K-12 vs. universities:** every K-12 homepage I checked is PQ, but **K-12 logins are only 1 of 3 and university logins only 6 of 21 (29%)**. Schools look fine from the outside, but the place where students type passwords usually isn't quantum-safe.
+
+Regrading the login sites with the new homepage results: **A=33, B=51, F=25**. 11 sites have a PQ homepage but a password path that isn't. Xbox moved from F to B because login.live.com (Microsoft) gave PQ this time. That's another sign that Microsoft's servers don't all behave the same way.
+
+## Day 7 (Dec 22, 2026): 10,000-site rescan with scan.py v2
+
+`python3 scan_sites.py --top 10000` again, now with the browser-style test. Took about 25 minutes.
+
+| Result | Version 1 (PQ-only offer) | Version 2 (browser offer) |
+| --- | --- | --- |
+| PQ | 5,901 | 5,917 |
+| Not PQ | 1,521 | 1,657 |
+| No website | 2,426 | 2,420 |
+| Error | 152 | 6 |
+| **PQ rate** | **80%** | **78%** |
+
+- Errors dropped from 152 to 6. Many "errors" in version 1 were servers (like Microsoft's) that just hung up when offered only the PQ lock. Version 2 offers normal choices too, so they connect, and we can see they pick a non-PQ lock.
+- The real-world PQ rate is **78%**, a bit lower than version 1 said. Version 2 is the honest number, because it's what a normal browser actually gets.
+
 ## Where to pick up next
 
-1. Dec 26: improve coverage. Add university and school login addresses to `login_urls_manual.csv`, count email-first sign-in pages, retry blocked sites, fix the "no website" homepage results, and hand-check 10 sites.
-2. Dec 27: charts.
-3. Dec 28-31: Firefox extension.
-4. At the end: move everything to the laptop (WSL, `gh repo clone`, re-download `top-1m.csv.zip`, venv and Playwright).
+1. Dec 23: charts (grades by category, homepage vs. password path, K-12 vs. universities, the 10k scan).
+2. Dec 28-31: Firefox extension.
+3. At the end: move everything to the laptop (WSL, `gh repo clone`, re-download `top-1m.csv.zip`, venv and Playwright).
