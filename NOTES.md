@@ -272,6 +272,26 @@ Regrading the login sites with the new homepage results: **A=33, B=51, F=25**. 1
 **Chart 4: why sites aren't PQ**
 - About two-thirds of the non-PQ sites already use TLS 1.3 and only need an update. About one-third are still on TLS 1.2 and need to upgrade first. So the switch is making good progress, but there's still work to do.
 
+## Day 8 (Dec 23, 2026): extension vs. study
+
+I loaded the extension (v0.3.3) in Firefox and opened sign-in pages from the study:
+
+| Site | Study grade | Extension grade | Match |
+| --- | --- | --- | --- |
+| Citi | F | F | yes |
+| Netflix | F | F | yes |
+| Gradescope | F | F | yes |
+| CU Canvas (login.microsoftonline.com) | F | F | yes |
+| Wells Fargo | B | B | yes |
+| Facebook | A | A | yes |
+| Spotify | A | A | yes |
+| Reddit | A | A (after fix) | yes. v0.3.3 found no box: Reddit builds its sign-in box inside "shadow DOM", which the extension couldn't see. Fixed in v0.3.4 |
+| Amazon (after clicking "Hello, sign in") | B | B | yes |
+| Xcel Energy (after clicking Sign In) | B | B | yes |
+
+- **10 of 10 sign-in pages got the same grade in the extension as in the study.**
+- Citi's page talked to **36** servers and Xcel's to **74**, including dozens of ad and tracking servers. Most people think they're visiting one website.
+
 ## Where to pick up next
 
 1. Dec 26-28: Firefox extension. Dec 29: submit it to the Firefox add-ons store.

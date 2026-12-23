@@ -10,12 +10,25 @@
 const LOGIN_WORDS = /sign.?in|log.?in|login|signon|auth/i;
 let lastReport = "";
 
+// Find elements, including ones hidden inside "shadow DOM": a private mini-page that
+// some sites (like Reddit) build their sign-in boxes in. A normal search can't see
+// inside it, so we open each shadow root and search there too.
+function findAll(selector, root = document) {
+  const found = [...root.querySelectorAll(selector)];
+  for (const element of root.querySelectorAll("*")) {
+    // openOrClosedShadowRoot is a Firefox feature that only extensions can use.
+    const shadow = element.openOrClosedShadowRoot || element.shadowRoot;
+    if (shadow) found.push(...findAll(selector, shadow));
+  }
+  return found;
+}
+
 function findLoginBoxes() {
-  const passwords = [...document.querySelectorAll("input[type=password]")];
+  const passwords = findAll("input[type=password]");
   // Email-first logins (like Google): only an email box at first, password comes later.
   // We only count an email box if the page address looks like a sign-in page.
   const emails = LOGIN_WORDS.test(location.href)
-    ? [...document.querySelectorAll("input[type=email], input[autocomplete=username]")]
+    ? findAll("input[type=email], input[autocomplete=username]")
     : [];
   const boxes = passwords.length ? passwords : emails;
   if (!boxes.length) return;
@@ -52,4 +65,6 @@ const observer = new MutationObserver(() => {
   timer = setTimeout(findLoginBoxes, 500); // wait until the page stops changing for half a second
 });
 observer.observe(document.documentElement, { childList: true, subtree: true });
-setTimeout(() => observer.disconnect(), 30000);
+// Changes inside shadow DOM don't trigger the observer, so also check every 2 seconds.
+const poll = setInterval(findLoginBoxes, 2000);
+setTimeout(() => { observer.disconnect(); clearInterval(poll); }, 30000);
