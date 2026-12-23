@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="">
+    <h1>Quantum-Safe Login Checker</h1>
+  </header>
+  <main>
+    <div id="summary" class="unknown">Loading...</div>
+    <section id="path-section" hidden>
+      <h2>Your password's path</h2>
+      <ul id="path"></ul>
+    </section>
+    <p class="count" id="count" hidden></p>
+    <h2 id="servers-title">Servers this page talked to</h2>
+    <ul id="servers"></ul>
+    <ul class="key" id="key" hidden></ul>
+    <p class="tip" id="tip" hidden></p>
+    <p class="note">PQ = the connection uses a quantum-safe lock (ML-KEM).
+      Not PQ = an older lock that a future quantum computer could break.
+      Not yet = a server that is only contacted when you press Sign in.
+      Reload the page if the list is empty.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
