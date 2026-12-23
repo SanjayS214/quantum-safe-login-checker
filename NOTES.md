@@ -247,8 +247,32 @@ Regrading the login sites with the new homepage results: **A=33, B=51, F=25**. 1
 - Errors dropped from 152 to 6. Many "errors" in version 1 were servers (like Microsoft's) that just hung up when offered only the PQ lock. Version 2 offers normal choices too, so they connect, and we can see they pick a non-PQ lock.
 - The real-world PQ rate is **78%**, a bit lower than version 1 said. Version 2 is the honest number, because it's what a normal browser actually gets.
 
+## Day 8 (Dec 23, 2026): charts and what I noticed
+
+`python3 make_charts.py` makes 4 charts in `charts/`. My observations, for the report:
+
+**Chart 1: homepage vs. password path**
+- Payments are the most secure (100% on the homepage and 100% on the password path, 7 of 7). Utilities and phone are also 100% and 100%.
+- Shopping and email/social have homepages that aren't all PQ (96%, 93%), but their password paths are 100%. They protect the part that matters most.
+- **K-12 schools are the most surprising.** They're one of only three categories at 100% on the homepage, but only 1 of 3 password paths is PQ. Schools are supposed to be a safe place for students to log in.
+- **Universities: 67% on the homepage vs. 29% on the password path.** A school account holds valuable information (grades, financial aid, personal details), and some accounts stay active after you graduate, so "harvest now, decrypt later" matters here.
+- Banks are fine: 92% homepage, 94% password path.
+
+**Chart 2: grades by category**
+- Universities: 15 of 21 got an F. Only 2 got an A.
+- K-12: 2 of 3 got an F.
+- Banks: most got a B. The password is protected, but other servers on the login page (ads, analytics, images) aren't.
+- Email and social are the strongest again.
+- Payments are 100% on chart 1, but only 3 of 7 got an A. A protected password doesn't mean the whole page is protected. That's exactly what this study is about.
+
+**Chart 3: top 10,000 by rank**
+- 5,917 of 7,574 working websites are PQ (78%). The other 2,426 domains have no website (2,420) or gave an error (6), and 5,917 + 1,657 + 2,420 + 6 = 10,000.
+- The rate goes down slightly as sites get less popular: 82% for the top 1,000, about 72-75% further down. Every group is at or above about 72%. The trend might continue past 10,000, but we didn't measure that.
+
+**Chart 4: why sites aren't PQ**
+- About two-thirds of the non-PQ sites already use TLS 1.3 and only need an update. About one-third are still on TLS 1.2 and need to upgrade first. So the switch is making good progress, but there's still work to do.
+
 ## Where to pick up next
 
-1. Dec 23: charts (grades by category, homepage vs. password path, K-12 vs. universities, the 10k scan).
-2. Dec 28-31: Firefox extension.
-3. At the end: move everything to the laptop (WSL, `gh repo clone`, re-download `top-1m.csv.zip`, venv and Playwright).
+1. Dec 26-28: Firefox extension. Dec 29: submit it to the Firefox add-ons store.
+2. At the end: move everything to the laptop (WSL, `gh repo clone`, re-download `top-1m.csv.zip`, venv and Playwright).
