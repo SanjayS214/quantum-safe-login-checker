@@ -268,7 +268,7 @@ Tip: `python3 find_login.py results_categories.csv 10` runs just the first 10 si
 python3 make_charts.py    # saves 4 charts in charts/
 ```
 
-**7. The extension.** Install it from the Firefox Add-ons store, or load it yourself: in Firefox, go to `about:debugging`, choose "This Firefox", click "Load Temporary Add-on", and pick `extension/manifest.json`.
+**7. The extension.** The Firefox Add-ons store listing is coming soon. Until then, load it yourself: in Firefox, go to `about:debugging`, choose "This Firefox", click "Load Temporary Add-on", and pick `extension/manifest.json` (or the `qslc-1.0.0.zip` file from the repository's Releases page).
 
 Your numbers may differ a little from mine, since websites change their settings over time.
 

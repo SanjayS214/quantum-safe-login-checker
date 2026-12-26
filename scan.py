@@ -8,7 +8,7 @@ look PQ even though it picks P-384 for real browsers.
 
 Usage:
     python3 scan.py cloudflare.com google.com amazon.com
-    python3 scan.py --file sites.txt
+    python3 scan.py --file hosts.txt     # a text file with one host per line
 Results are printed and saved to results.csv.
 """
 

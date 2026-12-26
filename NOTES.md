@@ -292,7 +292,10 @@ I loaded the extension (v0.3.3) in Firefox and opened sign-in pages from the stu
 - **10 of 10 sign-in pages got the same grade in the extension as in the study.**
 - Citi's page talked to **36** servers and Xcel's to **74**, including dozens of ad and tracking servers. Most people think they're visiting one website.
 
-## Where to pick up next
+## Day 9 (Dec 26, 2026): wrap-up
 
-1. Dec 26-28: Firefox extension. Dec 29: submit it to the Firefox add-ons store.
-2. At the end: move everything to the laptop (WSL, `gh repo clone`, re-download `top-1m.csv.zip`, venv and Playwright).
+- Extension v1.0.0 finished: 0 errors and 0 warnings in `web-ext lint`. Submitted to the Firefox Add-ons store (awaiting review).
+- Wrote the full study report ([REPORT.md](REPORT.md)) and rewrote the README.
+- Published GitHub release v1.0.0 with the extension zip.
+
+**Final numbers:** 5,917 of 7,574 working top-10,000 websites quantum-safe (78%). 171 of 201 everyday homepages (85%). 109 sign-in pages graded across 1,172 servers: 33 A, 51 B, 25 F.

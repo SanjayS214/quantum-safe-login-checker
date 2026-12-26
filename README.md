@@ -60,9 +60,9 @@ The extension brings the study to any page you visit:
 | ![Grade B](docs/screenshot_b.png) | ![Grade A](docs/screenshot_a.png) |
 
 **Install:** the Firefox Add-ons store listing is coming soon (submitted December 2026, awaiting Mozilla's review). Until then, you can load it yourself:
-1. Download this repository (green **Code** button, then **Download ZIP**) and unzip it.
+1. Download `qslc-1.0.0.zip` from the [latest release](https://github.com/SanjayS214/quantum-safe-login-checker/releases/latest).
 2. In Firefox, open `about:debugging`, then click **This Firefox**.
-3. Click **Load Temporary Add-on** and pick `extension/manifest.json`.
+3. Click **Load Temporary Add-on** and pick the zip file.
 
 It stays installed until you close Firefox.
 
@@ -116,6 +116,11 @@ Results are a snapshot from December 17-23, 2026. The crawler found sign-in page
 | `sites_by_category.csv`, `login_urls_manual.csv` | The 201 hand-picked sites and sign-in addresses found by hand |
 | [`charts/`](charts) | The 4 charts in the report |
 | [`docs/`](docs) | Screenshots for this page |
+| `results_top10000.csv` | Homepage results for the top 10,000 domains |
+| `results_categories.csv` | Homepage results for the 201 hand-picked sites |
+| `login_pages.csv` | Sign-in pages the crawler found, and every server each one used |
+| `login_results.csv` | The grade (A, B or F) for each of the 109 sign-in pages |
+| `results_top.csv`, `results.csv` | Early test runs (top 200 and hand tests) from the first version of the scanner, kept for history |
 | [`extension/`](extension) | The Firefox extension (Manifest V2, JavaScript) |
 
 ## Sources
