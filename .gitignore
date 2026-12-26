@@ -222,3 +222,4 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 top-1m.csv.zip
+qslc-*.zip
