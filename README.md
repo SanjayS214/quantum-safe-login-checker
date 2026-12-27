@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License">
 </p>
 
-![The extension grading UCHealth's sign-in page F](docs/screenshot_f.png)
+![Demo: UCHealth's homepage is quantum-safe, but its sign-in gets an F. Google's sign-in gets an A.](docs/demo.gif)
 
 ## The problem
 
@@ -55,9 +55,9 @@ The extension brings the study to any page you visit:
   - **F:** a server on your password's path is not quantum-safe. The popup names it.
 - **Private:** it never reads what you type, and it collects and sends nothing.
 
-| Grade B (Chase) | Grade A (Google) |
-| --- | --- |
-| ![Grade B](docs/screenshot_b.png) | ![Grade A](docs/screenshot_a.png) |
+| Grade F (UCHealth) | Grade B (Chase) | Grade A (Google) |
+| --- | --- | --- |
+| ![Grade F](docs/screenshot_f.png) | ![Grade B](docs/screenshot_b.png) | ![Grade A](docs/screenshot_a.png) |
 
 **Install:** the Firefox Add-ons store listing is coming soon (submitted December 2026, awaiting Mozilla's review). Until then, you can load it yourself:
 1. Download `qslc-1.0.0.zip` from the [latest release](https://github.com/SanjayS214/quantum-safe-login-checker/releases/latest).
@@ -115,7 +115,7 @@ Results are a snapshot from December 17-23, 2026. The crawler found sign-in page
 | `summarize.py`, `make_charts.py` | Category totals and charts |
 | `sites_by_category.csv`, `login_urls_manual.csv` | The 201 hand-picked sites and sign-in addresses found by hand |
 | [`charts/`](charts) | The 4 charts in the report |
-| [`docs/`](docs) | Screenshots for this page |
+| [`docs/`](docs) | The demo GIF and screenshots for this page |
 | `results_top10000.csv` | Homepage results for the top 10,000 domains |
 | `results_categories.csv` | Homepage results for the 201 hand-picked sites |
 | `login_pages.csv` | Sign-in pages the crawler found, and every server each one used |
