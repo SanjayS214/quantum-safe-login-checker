@@ -11,12 +11,12 @@
 
 <p align="center">
   <a href="REPORT.md"><b>Read the full report</b></a> ·
-  <a href="#the-firefox-extension"><b>Firefox extension</b></a> (store listing coming soon)
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/quantum-safe-login-checker/"><b>Get the Firefox extension</b></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/study-complete-brightgreen" alt="Study: complete">
-  <img src="https://img.shields.io/badge/Firefox_extension-v1.0.0-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox extension v1.0.0">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/quantum-safe-login-checker/"><img src="https://img.shields.io/badge/Firefox_Add--ons-v1.0.0-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox Add-ons v1.0.0"></a>
   <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License">
 </p>
@@ -59,12 +59,9 @@ The extension brings the study to any page you visit:
 | --- | --- | --- |
 | ![Grade F](docs/screenshot_f.png) | ![Grade B](docs/screenshot_b.png) | ![Grade A](docs/screenshot_a.png) |
 
-**Install:** the Firefox Add-ons store listing is coming soon (submitted December 2026, awaiting Mozilla's review). Until then, you can load it yourself:
-1. Download `qslc-1.0.0.zip` from the [latest release](https://github.com/SanjayS214/quantum-safe-login-checker/releases/latest).
-2. In Firefox, open `about:debugging`, then click **This Firefox**.
-3. Click **Load Temporary Add-on** and pick the zip file.
+**Install:** get it from the [Firefox Add-ons store](https://addons.mozilla.org/en-US/firefox/addon/quantum-safe-login-checker/) and click **Add to Firefox**. To use it in private windows, open `about:addons`, click the extension, and set **Run in Private Windows** to **Allow**.
 
-It stays installed until you close Firefox.
+To load your own copy instead (for example, after changing the code): download `qslc-1.0.0.zip` from the [latest release](https://github.com/SanjayS214/quantum-safe-login-checker/releases/latest), open `about:debugging` in Firefox, click **This Firefox**, then **Load Temporary Add-on**, and pick the zip file. A temporary add-on stays installed until you close Firefox.
 
 It's Firefox-only because Firefox is the only browser that lets extensions see the key exchange of each connection (`webRequest.getSecurityInfo`).
 

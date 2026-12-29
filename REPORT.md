@@ -190,7 +190,7 @@ The **Quantum-Safe Login Checker** extension brings this study to any page you v
 
 It uses Firefox's `webRequest.getSecurityInfo()`, which reports the key exchange used by each real connection [7]. Chrome and Edge don't give extensions this information, which is why it's a Firefox extension.
 
-I submitted it to the Firefox Add-ons store on December 26, 2026.
+I submitted it to the Firefox Add-ons store on December 26, 2026, and Mozilla approved it on December 29. It is available at [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/quantum-safe-login-checker/).
 
 ---
 
@@ -268,7 +268,7 @@ Tip: `python3 find_login.py results_categories.csv 10` runs just the first 10 si
 python3 make_charts.py    # saves 4 charts in charts/
 ```
 
-**7. The extension.** The Firefox Add-ons store listing is coming soon. Until then, load it yourself: in Firefox, go to `about:debugging`, choose "This Firefox", click "Load Temporary Add-on", and pick `extension/manifest.json` (or the `qslc-1.0.0.zip` file from the repository's Releases page).
+**7. The extension.** Install it from the [Firefox Add-ons store](https://addons.mozilla.org/en-US/firefox/addon/quantum-safe-login-checker/), or load your own copy: in Firefox, go to `about:debugging`, choose "This Firefox", click "Load Temporary Add-on", and pick `extension/manifest.json` (or the `qslc-1.0.0.zip` file from the repository's Releases page).
 
 Your numbers may differ a little from mine, since websites change their settings over time.
 

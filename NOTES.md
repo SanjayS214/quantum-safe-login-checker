@@ -294,8 +294,12 @@ I loaded the extension (v0.3.3) in Firefox and opened sign-in pages from the stu
 
 ## Day 9 (Dec 26, 2026): wrap-up
 
-- Extension v1.0.0 finished: 0 errors and 0 warnings in `web-ext lint`. Submitted to the Firefox Add-ons store (awaiting review).
+- Extension v1.0.0 finished: 0 errors and 0 warnings in `web-ext lint`. Submitted to the Firefox Add-ons store.
 - Wrote the full study report ([REPORT.md](REPORT.md)) and rewrote the README.
 - Published GitHub release v1.0.0 with the extension zip.
 
 **Final numbers:** 5,917 of 7,574 working top-10,000 websites quantum-safe (78%). 171 of 201 everyday homepages (85%). 109 sign-in pages graded across 1,172 servers: 33 A, 51 B, 25 F.
+
+## Day 10 (Dec 29, 2026): extension approved
+
+Mozilla approved version 1.0.0. It's live on the Firefox Add-ons store: https://addons.mozilla.org/en-US/firefox/addon/quantum-safe-login-checker/
